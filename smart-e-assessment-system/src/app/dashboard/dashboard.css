@@ -1,22 +1,57 @@
+
 .dashboard-container {
-  text-align: center;
-  padding: 40px;
+  min-height: 100vh;
+  background: #f5f6f8;
   font-family: Arial, sans-serif;
+  margin: 0;
 }
 
-h1 {
+/* Top Navbar */
+.top-navbar {
+  background: #202124;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.top-navbar h2 {
+  margin: 0;
+  font-size: 21px;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav-links span {
+  color: white;
+  font-size: 14px;
+}
+
+/* Main Dashboard */
+.dashboard-content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.dashboard-content > h1 {
+  text-align: center;
   color: #243b64;
-}
-
-h2 {
-  color: #333;
-  margin-bottom: 35px;
 }
 
 .dashboard-cards {
   display: flex;
   justify-content: center;
   gap: 30px;
+  flex-wrap: wrap;
+  margin: 30px 0;
 }
 
 .card {
@@ -25,6 +60,7 @@ h2 {
   background: #243b64;
   color: white;
   border-radius: 10px;
+  text-align: center;
   box-shadow: 0 2px 12px #ddd;
 }
 
@@ -33,19 +69,21 @@ h2 {
   font-size: 35px;
 }
 
+/* Existing Dashboard Buttons */
 .dashboard-options {
-  margin-top: 40px;
+  margin-top: 30px;
+  text-align: center;
 }
 
 button {
-  padding: 15px 25px;
+  padding: 13px 22px;
   margin: 10px;
   background: #20bf9f;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 button:hover {
@@ -53,6 +91,90 @@ button:hover {
 }
 
 .logout {
+  display: block;
   background: #d9534f;
-  margin-top: 30px;
+  margin: 35px auto;
+}
+
+/* Reports */
+.reports-heading {
+  text-align: center;
+  color: #243b64;
+  margin: 50px 0 30px;
+  font-size: 26px;
+}
+
+.report-section {
+  background: white;
+  padding: 22px;
+  margin: 25px auto;
+  border-radius: 5px;
+  box-shadow: 0 2px 12px #ddd;
+  overflow-x: auto;
+}
+
+.report-section h3 {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.report-section input {
+  width: 100%;
+  max-width: 650px;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 18px;
+  box-sizing: border-box;
+}
+
+.report-section table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.report-section th {
+  background: #e9eeee;
+  color: #333;
+  text-align: left;
+  padding: 12px;
+}
+
+.report-section td {
+  padding: 11px;
+  border-bottom: 1px solid #ddd;
+  color: #444;
+}
+
+.report-section tbody tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.report-section tbody tr:hover {
+  background: #edf4f4;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .top-navbar {
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .dashboard-content {
+    padding: 20px 12px;
+  }
+
+  .report-section {
+    padding: 12px;
+  }
+
+  .report-section table {
+    min-width: 550px;
+  }
 }

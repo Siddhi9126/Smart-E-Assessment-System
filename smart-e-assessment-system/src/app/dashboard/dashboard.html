@@ -1,41 +1,202 @@
 
 <div class="dashboard-container">
 
-  <h1>Smart E-Assessment System</h1>
-  <h2>Admin Dashboard</h2>
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <h2>Smart E-Assessment System</h2>
+    <div class="nav-links">
+      <span>Home</span>
+      <span>About Us</span>
+      <span>Contact</span>
+      <span>Admin</span>
+      <span>Student</span>
+    </div>
+  </nav>
 
-  <div class="dashboard-cards">
+  <!-- Dashboard -->
+  <div class="dashboard-content">
 
-    <div class="card">
-      <h3>Total Users</h3>
-      <h1>{{ totalUsers }}</h1>
+    <h1>Admin Dashboard</h1>
+
+    <div class="dashboard-cards">
+
+      <div class="card">
+        <h3>Total Users</h3>
+        <h1>{{ totalUsers }}</h1>
+      </div>
+
+      <div class="card">
+        <h3>Total Assessments</h3>
+        <h1>{{ totalAssessments }}</h1>
+      </div>
+
     </div>
 
-    <div class="card">
-      <h3>Total Assessments</h3>
-      <h1>{{ totalAssessments }}</h1>
+    <!-- Existing Buttons -->
+    <div class="dashboard-options">
+
+      <button (click)="manageQuestions()">
+        Manage Questions
+      </button>
+
+      <button (click)="manageAssessments()">
+        Manage Assessments
+      </button>
+
+      <button (click)="viewUsers()">
+        View Users
+      </button>
+
     </div>
 
+    <!-- Reports -->
+    <h2 class="reports-heading">Reports</h2>
+
+    <section class="report-section">
+      <h3>6.1 Registered Users</h3>
+      <input type="text" placeholder="Search registered users...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile No</th>
+            <th>Registration Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.2 Registered Users</h3>
+      <input type="text" placeholder="Search registered users...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile No</th>
+            <th>Registration Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.3 Contacted Details of Users</h3>
+      <input type="text" placeholder="Search contact details...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.4 Assessment Details</h3>
+      <input type="text" placeholder="Search assessments...">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Month</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.5 Student Data</h3>
+      <input type="text" placeholder="Search student data...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile No</th>
+            <th>Assessment Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.6 Score Reports Data</h3>
+      <input type="text" placeholder="Search student reports...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Assessment Name</th>
+            <th>Score (Out of 20)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.7 Certificate Details</h3>
+      <input type="text" placeholder="Search certificates...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Assessment Name</th>
+            <th>Certificate No</th>
+            <th>Issue Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="report-section">
+      <h3>6.8 Feedback Details</h3>
+      <input type="text" placeholder="Search feedback...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Assessment Name</th>
+            <th>Rating (Out of 5)</th>
+            <th>Comments</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4">No data available yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Logout -->
+    <button class="logout" (click)="logout()">
+      Logout
+    </button>
+
   </div>
-
-  <div class="dashboard-options">
-
-    <button (click)="manageQuestions()">
-      Manage Questions
-    </button>
-
-    <button (click)="manageAssessments()">
-      Manage Assessments
-    </button>
-
-    <button (click)="viewUsers()">
-      View Users
-    </button>
-
-  </div>
-
-  <button class="logout" (click)="logout()">
-    Logout
-  </button>
-
 </div>
