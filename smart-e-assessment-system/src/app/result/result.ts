@@ -1,6 +1,6 @@
 
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -12,11 +12,23 @@ import { RouterLink } from '@angular/router';
 })
 export class Result {
 
-  score = Number(localStorage.getItem('score') || 0);
-  totalQuestions = Number(localStorage.getItem('totalQuestions') || 10);
+  score = 0;
+  totalQuestions = 10;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+
+    if (isPlatformBrowser(this.platformId)) {
+      this.score = Number(localStorage.getItem('score') || 0);
+      this.totalQuestions = Number(
+        localStorage.getItem('totalQuestions') || 10
+      );
+    }
+  }
 
   get percentage() {
-    return Math.round((this.score / this.totalQuestions) * 100);
+    return this.totalQuestions > 0
+      ? Math.round((this.score / this.totalQuestions) * 100)
+      : 0;
   }
 
   get performance() {
