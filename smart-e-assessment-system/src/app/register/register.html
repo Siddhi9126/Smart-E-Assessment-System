@@ -1,0 +1,27 @@
+
+<div class="register-container">
+  <h1>Smart E-Assessment System</h1>
+  <h2>User Registration</h2>
+
+  <form (ngSubmit)="registerUser()">
+    <label>Full Name</label>
+    <input type="text" name="fullName"
+      [(ngModel)]="fullName" placeholder="Enter your full name" required>
+
+    <label>Email</label>
+    <input type="email" name="email"
+      [(ngModel)]="email" placeholder="Enter your email" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+      [(ngModel)]="password" placeholder="Enter your password" required>
+
+    <label>Mobile Number</label>
+    <input type="tel" name="mobile"
+      [(ngModel)]="mobile" placeholder="Enter your mobile number" required>
+
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <p>Already have an account? <a href="/login">Login here</a></p>
+</div>

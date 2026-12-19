@@ -1,0 +1,36 @@
+
+.instructions-container {
+  width: 600px;
+  margin: 60px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1 {
+  text-align: center;
+  color: #243b64;
+}
+
+ul {
+  line-height: 2.2;
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 30px;
+  background: #243b64;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #20bf9f;
+}

@@ -1,0 +1,101 @@
+
+<div class="manage-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Manage Questions</h2>
+
+  <form (ngSubmit)="addQuestion()">
+
+    <label>Select Subject</label>
+
+    <select
+      name="subject"
+      [(ngModel)]="subject"
+      (ngModelChange)="changeSubject()"
+      required>
+
+      <option *ngFor="let s of subjects" [value]="s">
+        {{ s }}
+      </option>
+
+    </select>
+
+    <label>Select Assessment</label>
+
+    <select
+      name="assessmentName"
+      [(ngModel)]="assessmentName"
+      required>
+
+      <option value="">Select Assessment</option>
+
+      <option
+        *ngFor="let a of filteredAssessments"
+        [value]="a.name">
+        {{ a.name }}
+      </option>
+
+    </select>
+
+    <label>Enter Question</label>
+
+    <textarea
+      name="question"
+      [(ngModel)]="question"
+      placeholder="Enter your question"
+      required>
+    </textarea>
+
+    <label>Option 1</label>
+    <input type="text" name="option1"
+      [(ngModel)]="option1" required>
+
+    <label>Option 2</label>
+    <input type="text" name="option2"
+      [(ngModel)]="option2" required>
+
+    <label>Option 3</label>
+    <input type="text" name="option3"
+      [(ngModel)]="option3" required>
+
+    <label>Option 4</label>
+    <input type="text" name="option4"
+      [(ngModel)]="option4" required>
+
+    <label>Correct Answer</label>
+
+    <select name="answer" [(ngModel)]="answer" required>
+      <option value="">Select Correct Answer</option>
+      <option [value]="option1">{{ option1 }}</option>
+      <option [value]="option2">{{ option2 }}</option>
+      <option [value]="option3">{{ option3 }}</option>
+      <option [value]="option4">{{ option4 }}</option>
+    </select>
+
+    <button type="submit">Add Question</button>
+
+  </form>
+
+  <h2>Question List</h2>
+
+  <div *ngFor="let q of questions; let i = index"
+       class="question-card">
+
+    <h3>Q{{ i + 1 }}. {{ q.question }}</h3>
+
+    <p><b>Assessment:</b> {{ q.assessmentName || 'Old Question' }}</p>
+    <p><b>Subject:</b> {{ q.subject }}</p>
+
+    <p *ngFor="let option of q.options">
+      {{ option }}
+    </p>
+
+    <p><b>Answer:</b> {{ q.answer }}</p>
+
+    <button class="delete-btn" (click)="deleteQuestion(i)">
+      Delete
+    </button>
+
+  </div>
+
+</div>

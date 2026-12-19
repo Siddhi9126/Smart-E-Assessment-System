@@ -1,0 +1,59 @@
+
+.manage-container {
+  width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #243b64;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+textarea {
+  height: 80px;
+}
+
+button {
+  padding: 12px 25px;
+  margin-top: 20px;
+  background: #20bf9f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #243b64;
+}
+
+.question-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f5f7fa;
+  border-radius: 8px;
+}
+
+.delete-btn {
+  background: #d9534f;
+}

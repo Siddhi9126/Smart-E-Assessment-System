@@ -1,0 +1,29 @@
+
+<div class="assessment-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Select Your Assessment</h2>
+
+  <div class="subject-list">
+
+    <div class="assessment-card" *ngFor="let a of assessments">
+
+      <h3>{{ a.name }}</h3>
+
+      <p><b>Subject:</b> {{ a.subject }}</p>
+
+      <p><b>Duration:</b> {{ a.duration }} Minutes</p>
+
+      <button (click)="selectAssessment(a)">
+        Start Assessment
+      </button>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="assessments.length === 0">
+    No Assessments Available Yet
+  </p>
+
+</div>

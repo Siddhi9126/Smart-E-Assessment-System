@@ -1,0 +1,72 @@
+
+.manage-container {
+  width: 85%;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1 {
+  color: #243b64;
+}
+
+h2 {
+  color: #333;
+  margin: 25px;
+}
+
+form {
+  width: 60%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+label {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select {
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 12px;
+  margin-top: 20px;
+  background: #20bf9f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #243b64;
+}
+
+.assessment-card {
+  margin: 20px auto;
+  padding: 20px;
+  width: 70%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.delete-btn {
+  background: #d9534f;
+}
+
+.delete-btn:hover {
+  background: #b52b27;
+}

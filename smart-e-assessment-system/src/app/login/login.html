@@ -1,0 +1,27 @@
+
+<div class="login-container">
+  <h1>Smart E-Assessment System</h1>
+  <h2>User Login</h2>
+
+  <form (ngSubmit)="loginUser()">
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      placeholder="Enter your email"
+      required>
+
+    <label>Password</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="Enter your password"
+      required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don't have an account? <a href="/">Register here</a></p>
+</div>

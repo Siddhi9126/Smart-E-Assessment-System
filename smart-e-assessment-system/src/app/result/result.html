@@ -1,0 +1,29 @@
+
+<div class="result-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Assessment Result</h2>
+
+  <div class="result-card">
+
+    <h2>Congratulations!</h2>
+
+    <h3>Your Score</h3>
+
+    <div class="score">
+      {{ score }} / {{ totalQuestions }}
+    </div>
+
+    <h3>Percentage: {{ percentage }}%</h3>
+
+    <h2>{{ performance }}</h2>
+
+    <p>Thank you for completing the assessment!</p>
+
+    <button routerLink="/assessment">
+      Take Another Assessment
+    </button>
+
+  </div>
+
+</div>

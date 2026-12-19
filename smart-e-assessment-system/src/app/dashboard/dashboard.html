@@ -1,0 +1,41 @@
+
+<div class="dashboard-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Admin Dashboard</h2>
+
+  <div class="dashboard-cards">
+
+    <div class="card">
+      <h3>Total Users</h3>
+      <h1>{{ totalUsers }}</h1>
+    </div>
+
+    <div class="card">
+      <h3>Total Assessments</h3>
+      <h1>{{ totalAssessments }}</h1>
+    </div>
+
+  </div>
+
+  <div class="dashboard-options">
+
+    <button (click)="manageQuestions()">
+      Manage Questions
+    </button>
+
+    <button (click)="manageAssessments()">
+      Manage Assessments
+    </button>
+
+    <button (click)="viewUsers()">
+      View Users
+    </button>
+
+  </div>
+
+  <button class="logout" (click)="logout()">
+    Logout
+  </button>
+
+</div>

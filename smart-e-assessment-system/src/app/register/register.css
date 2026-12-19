@@ -1,0 +1,52 @@
+
+.register-container {
+  width: 350px;
+  margin: 40px auto;
+  padding: 30px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1 {
+  color: #243b64;
+  font-size: 22px;
+}
+
+h2 {
+  color: #333;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-top: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #243b64;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+p {
+  margin-top: 20px;
+}
+
+a {
+  color: #20bf9f;
+  text-decoration: none;
+}

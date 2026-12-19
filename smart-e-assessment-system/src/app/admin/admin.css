@@ -1,0 +1,48 @@
+.admin-container {
+  width: 350px;
+  margin: 70px auto;
+  padding: 30px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1 {
+  color: #243b64;
+  font-size: 22px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-top: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  background: #243b64;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #20bf9f;
+}

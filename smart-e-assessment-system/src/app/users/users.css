@@ -1,0 +1,41 @@
+
+.users-container {
+  width: 85%;
+  margin: 50px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+h1 {
+  color: #243b64;
+}
+
+h2 {
+  color: #333;
+  margin: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+}
+
+th {
+  background: #243b64;
+  color: white;
+  padding: 15px;
+}
+
+td {
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+  background: #f5f7fa;
+}

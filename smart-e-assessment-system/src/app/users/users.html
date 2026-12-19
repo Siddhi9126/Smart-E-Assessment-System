@@ -1,0 +1,31 @@
+
+<div class="users-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Registered Users</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+      </tr>
+
+      <tr *ngIf="users.length === 0">
+        <td colspan="4">No Users Registered Yet</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

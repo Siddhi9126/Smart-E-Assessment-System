@@ -1,0 +1,28 @@
+<div class="admin-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Admin Login</h2>
+
+  <form (ngSubmit)="adminLogin()">
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      placeholder="Enter Admin Email"
+      required>
+
+    <label>Password</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="Enter Admin Password"
+      required>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+</div>

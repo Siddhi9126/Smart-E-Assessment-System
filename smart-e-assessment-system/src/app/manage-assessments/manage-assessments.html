@@ -1,0 +1,65 @@
+
+<div class="manage-container">
+
+  <h1>Smart E-Assessment System</h1>
+  <h2>Manage Assessments</h2>
+
+  <form (ngSubmit)="addAssessment()">
+
+    <label>Assessment Name</label>
+    <input
+      type="text"
+      name="assessmentName"
+      [(ngModel)]="assessmentName"
+      placeholder="Enter Assessment Name"
+      required
+    >
+
+    <label>Select Subject</label>
+    <select name="subject" [(ngModel)]="subject" required>
+      <option *ngFor="let s of subjects" [value]="s">
+        {{ s }}
+      </option>
+    </select>
+
+    <label>Duration (Minutes)</label>
+    <input
+      type="number"
+      name="duration"
+      [(ngModel)]="duration"
+      min="1"
+      required
+    >
+
+    <button type="submit">Add Assessment</button>
+
+  </form>
+
+  <h2>Assessment List</h2>
+
+  <div
+    *ngFor="let a of assessments; let i = index"
+    class="assessment-card"
+  >
+
+    <h3>{{ i + 1 }}. {{ a.name }}</h3>
+
+    <p><b>Subject:</b> {{ a.subject }}</p>
+
+    <p><b>Duration:</b> {{ a.duration }} Minutes</p>
+
+    <button
+      class="delete-btn"
+      type="button"
+      (click)="deleteAssessment(i)"
+    >
+      Delete
+    </button>
+
+  </div>
+
+  <p *ngIf="assessments.length === 0">
+    No Assessments Added Yet
+  </p>
+
+</div>
