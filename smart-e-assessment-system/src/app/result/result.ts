@@ -1,6 +1,15 @@
+import {
+  Component,
+  Inject,
+  PLATFORM_ID,
+  OnInit
+} from '@angular/core';
 
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {
+  CommonModule,
+  isPlatformBrowser
+} from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -10,18 +19,27 @@ import { RouterLink } from '@angular/router';
   templateUrl: './result.html',
   styleUrl: './result.css'
 })
-export class Result {
+export class Result implements OnInit {
 
   score = 0;
   totalQuestions = 10;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
+
+  ngOnInit() {
 
     if (isPlatformBrowser(this.platformId)) {
-      this.score = Number(localStorage.getItem('score') || 0);
+
+      this.score = Number(
+        localStorage.getItem('score') || 0
+      );
+
       this.totalQuestions = Number(
         localStorage.getItem('totalQuestions') || 10
       );
+
     }
   }
 
