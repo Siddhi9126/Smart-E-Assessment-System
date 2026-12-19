@@ -22,7 +22,7 @@ export class Admin {
 
   adminLogin() {
     this.http.post<any>(
-      'http://localhost:5000/api/auth/login',
+      'https://smart-e-assessment-system.onrender.com/api/auth/login',
       {
         email: this.email,
         password: this.password

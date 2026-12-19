@@ -46,7 +46,7 @@ export class Users implements OnInit {
       });
 
       this.http.get<any>(
-        'http://localhost:5000/api/admin/students',
+        'https://smart-e-assessment-system.onrender.com/api/admin/students',
         { headers }
       ).subscribe({
 
