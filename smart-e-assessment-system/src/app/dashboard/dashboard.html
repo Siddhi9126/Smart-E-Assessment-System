@@ -18,6 +18,7 @@
 
     <h1>Admin Dashboard</h1>
 
+    <!-- Dashboard Cards -->
     <div class="dashboard-cards">
 
       <div class="card">
@@ -32,7 +33,7 @@
 
     </div>
 
-    <!-- Existing Buttons -->
+    <!-- Existing Dashboard Buttons -->
     <div class="dashboard-options">
 
       <button (click)="manageQuestions()">
@@ -49,149 +50,244 @@
 
     </div>
 
-    <!-- Reports -->
-    <h2 class="reports-heading">Reports</h2>
+    <!-- Main Reports Button -->
+    <div class="reports-main">
+      <button class="reports-main-btn" (click)="toggleReports()">
+        📊 Reports
+      </button>
+    </div>
 
-    <section class="report-section">
-      <h3>6.1 Registered Users</h3>
-      <input type="text" placeholder="Search registered users...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Mobile No</th>
-            <th>Registration Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="4">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+    <!-- Reports Menu -->
+    @if (showReports) {
 
-    <section class="report-section">
-      <h3>6.2 Registered Users</h3>
-      <input type="text" placeholder="Search registered users...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Mobile No</th>
-            <th>Registration Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="4">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+      <div class="reports-container">
 
-    <section class="report-section">
-      <h3>6.3 Contacted Details of Users</h3>
-      <input type="text" placeholder="Search contact details...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Message</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="3">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+        <h2>Reports Dashboard</h2>
+        <p>Select a report to view its details.</p>
 
-    <section class="report-section">
-      <h3>6.4 Assessment Details</h3>
-      <input type="text" placeholder="Search assessments...">
-      <table>
-        <thead>
-          <tr>
-            <th>Subject</th>
-            <th>Date</th>
-            <th>Month</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="3">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+        <div class="reports-buttons">
 
-    <section class="report-section">
-      <h3>6.5 Student Data</h3>
-      <input type="text" placeholder="Search student data...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Mobile No</th>
-            <th>Assessment Name</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="4">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+          <button (click)="openReport('registeredUsers')">
+            👥 Registered Users
+          </button>
 
-    <section class="report-section">
-      <h3>6.6 Score Reports Data</h3>
-      <input type="text" placeholder="Search student reports...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Assessment Name</th>
-            <th>Score (Out of 20)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="3">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+          <button (click)="openReport('contactDetails')">
+            📞 Contact Details of User
+          </button>
 
-    <section class="report-section">
-      <h3>6.7 Certificate Details</h3>
-      <input type="text" placeholder="Search certificates...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Assessment Name</th>
-            <th>Certificate No</th>
-            <th>Issue Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="4">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+          <button (click)="openReport('assessmentDetails')">
+            📝 Assessment Details
+          </button>
 
-    <section class="report-section">
-      <h3>6.8 Feedback Details</h3>
-      <input type="text" placeholder="Search feedback...">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Assessment Name</th>
-            <th>Rating (Out of 5)</th>
-            <th>Comments</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="4">No data available yet</td></tr>
-        </tbody>
-      </table>
-    </section>
+          <button (click)="openReport('studentData')">
+            🎓 Student Data
+          </button>
+
+          <button (click)="openReport('scoreReport')">
+            📊 Score Report Data
+          </button>
+
+          <button (click)="openReport('certificateDetails')">
+            🏆 Certificate Details
+          </button>
+
+          <button (click)="openReport('feedbackDetails')">
+            💬 Feedback Details
+          </button>
+
+        </div>
+
+        <!-- Selected Report Details -->
+        @if (selectedReport) {
+
+          <div class="report-details">
+
+            <button class="back-button" (click)="closeReport()">
+              ← Back to Reports
+            </button>
+
+            <!-- Registered Users -->
+            @if (selectedReport === 'registeredUsers') {
+
+              <h3>Registered Users</h3>
+
+              <input
+                type="text"
+                placeholder="Search registered users..."
+              >
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile No.</th>
+                    <th>Registration Date</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  @for (student of students; track student._id; let i = $index) {
+                    <tr>
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ student.name }}</td>
+                      <td>{{ student.email }}</td>
+                      <td>{{ student.mobile || '—' }}</td>
+                      <td>
+                        {{ student.createdAt ? (student.createdAt | date:'dd-MM-yyyy') : '—' }}
+                      </td>
+                    </tr>
+                  }
+
+                  @if (students.length === 0) {
+                    <tr>
+                      <td colspan="5">No registered users found.</td>
+                    </tr>
+                  }
+
+                </tbody>
+              </table>
+            }
+
+            <!-- Contact Details -->
+            @if (selectedReport === 'contactDetails') {
+              <h3>Contact Details of User</h3>
+
+              <input type="text" placeholder="Search contact details...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile No.</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+            <!-- Assessment Details -->
+            @if (selectedReport === 'assessmentDetails') {
+              <h3>Assessment Details</h3>
+
+              <input type="text" placeholder="Search assessments...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Assessment Name</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Month</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+            <!-- Student Data -->
+            @if (selectedReport === 'studentData') {
+              <h3>Student Data</h3>
+
+              <input type="text" placeholder="Search student data...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile No.</th>
+                    <th>Assessment Name</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+            <!-- Score Report -->
+            @if (selectedReport === 'scoreReport') {
+              <h3>Score Report Data</h3>
+
+              <input type="text" placeholder="Search score reports...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Student Name</th>
+                    <th>Assessment Name</th>
+                    <th>Score</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+            <!-- Certificate Details -->
+            @if (selectedReport === 'certificateDetails') {
+              <h3>Certificate Details</h3>
+
+              <input type="text" placeholder="Search certificates...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Student Name</th>
+                    <th>Assessment Name</th>
+                    <th>Certificate No.</th>
+                    <th>Issue Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+            <!-- Feedback Details -->
+            @if (selectedReport === 'feedbackDetails') {
+              <h3>Feedback Details</h3>
+
+              <input type="text" placeholder="Search feedback...">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Student Name</th>
+                    <th>Assessment Name</th>
+                    <th>Rating</th>
+                    <th>Comments</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">No data available yet</td></tr>
+                </tbody>
+              </table>
+            }
+
+          </div>
+        }
+
+      </div>
+    }
 
     <!-- Logout -->
     <button class="logout" (click)="logout()">

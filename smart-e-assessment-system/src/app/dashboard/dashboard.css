@@ -62,6 +62,11 @@
   border-radius: 10px;
   text-align: center;
   box-shadow: 0 2px 12px #ddd;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }
 
 .card h1 {
@@ -81,13 +86,15 @@ button {
   background: #20bf9f;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 15px;
+  transition: 0.3s ease;
 }
 
 button:hover {
   background: #243b64;
+  transform: translateY(-2px);
 }
 
 .logout {
@@ -96,68 +103,150 @@ button:hover {
   margin: 35px auto;
 }
 
-/* Reports */
-.reports-heading {
-  text-align: center;
-  color: #243b64;
-  margin: 50px 0 30px;
-  font-size: 26px;
+.logout:hover {
+  background: #b52b27;
 }
 
-.report-section {
+/* Main Reports Button */
+.reports-main {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.reports-main-btn {
+  background: #243b64;
+  color: white;
+  padding: 17px 55px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px #c5cbd5;
+}
+
+.reports-main-btn:hover {
+  background: #20a88e;
+}
+
+/* Reports Container */
+.reports-container {
   background: white;
-  padding: 22px;
-  margin: 25px auto;
-  border-radius: 5px;
-  box-shadow: 0 2px 12px #ddd;
+  padding: 30px;
+  margin: 30px auto;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #ddd;
+}
+
+.reports-container > h2 {
+  text-align: center;
+  color: #243b64;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.reports-container > p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* Seven Report Buttons */
+.reports-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.reports-buttons button {
+  min-height: 75px;
+  margin: 0;
+  padding: 18px;
+  background: #f0f4f9;
+  color: #243b64;
+  border: 1px solid #dce3ee;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  box-shadow: 0 2px 7px #e6e9ef;
+  transition: all 0.3s ease;
+}
+
+.reports-buttons button:hover {
+  background: #243b64;
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 14px #cbd2df;
+}
+
+/* Report Details */
+.report-details {
+  margin-top: 30px;
+  padding: 25px;
+  background: #fafbfc;
+  border: 1px solid #e1e5eb;
+  border-radius: 10px;
   overflow-x: auto;
 }
 
-.report-section h3 {
-  color: #333;
-  font-size: 18px;
-  margin-bottom: 18px;
+.report-details h3 {
+  color: #243b64;
+  font-size: 21px;
+  margin-bottom: 20px;
 }
 
-.report-section input {
+.report-details input {
   width: 100%;
   max-width: 650px;
-  padding: 11px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid #d5dce5;
+  border-radius: 6px;
+  margin-bottom: 20px;
   box-sizing: border-box;
-}
-
-.report-section table {
-  width: 100%;
-  border-collapse: collapse;
   font-size: 14px;
 }
 
-.report-section th {
-  background: #e9eeee;
-  color: #333;
-  text-align: left;
-  padding: 12px;
+.report-details table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 550px;
 }
 
-.report-section td {
-  padding: 11px;
+.report-details th {
+  background: #243b64;
+  color: white;
+  text-align: left;
+  padding: 14px;
+}
+
+.report-details td {
+  padding: 13px;
   border-bottom: 1px solid #ddd;
   color: #444;
 }
 
-.report-section tbody tr:nth-child(even) {
-  background: #f7f7f7;
+.report-details tbody tr:nth-child(even) {
+  background: #f0f4f9;
 }
 
-.report-section tbody tr:hover {
-  background: #edf4f4;
+.report-details tbody tr:hover {
+  background: #e5f4f1;
+}
+
+/* Back Button */
+.back-button {
+  background: #68778d;
+  margin: 0 0 25px;
+}
+
+.back-button:hover {
+  background: #243b64;
 }
 
 /* Mobile Responsive */
 @media (max-width: 600px) {
+
   .top-navbar {
     gap: 15px;
   }
@@ -170,11 +259,29 @@ button:hover {
     padding: 20px 12px;
   }
 
-  .report-section {
+  .card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .reports-container {
+    padding: 15px;
+  }
+
+  .reports-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-buttons button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .report-details {
     padding: 12px;
   }
 
-  .report-section table {
+  .report-details table {
     min-width: 550px;
   }
 }

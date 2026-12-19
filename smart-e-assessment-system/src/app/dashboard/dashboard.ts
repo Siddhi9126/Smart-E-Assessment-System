@@ -7,14 +7,14 @@ import {
 } from '@angular/core';
 
 import { Router } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -22,6 +22,13 @@ export class Dashboard implements OnInit {
 
   totalUsers = 0;
   totalAssessments = 0;
+
+  // Registered Students Data
+  students: any[] = [];
+
+  // Reports visibility
+  showReports = false;
+  selectedReport = '';
 
   constructor(
     private router: Router,
@@ -53,10 +60,10 @@ export class Dashboard implements OnInit {
 
         next: (response) => {
 
+          this.students = response.students || [];
           this.totalUsers = response.totalStudents;
 
-          console.log('Students fetched:', response.students);
-          console.log('Total Users:', this.totalUsers);
+          console.log('Students fetched:', this.students);
 
           this.cdr.detectChanges();
         },
@@ -77,6 +84,23 @@ export class Dashboard implements OnInit {
     }
   }
 
+  // Main Reports Button
+  toggleReports() {
+    this.showReports = !this.showReports;
+    this.selectedReport = '';
+  }
+
+  // Open Selected Report
+  openReport(reportName: string) {
+    this.selectedReport = reportName;
+  }
+
+  // Back to Reports
+  closeReport() {
+    this.selectedReport = '';
+  }
+
+  // Existing Functions
   manageQuestions() {
     this.router.navigate(['/manage-questions']);
   }
