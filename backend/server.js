@@ -7,6 +7,7 @@ require('dotenv').config();
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const assessmentRoutes = require('./routes/assessmentRoutes');
 
 const app = express();
 
@@ -33,6 +34,10 @@ app.use('/api/users', userRoutes);
 // Admin Routes
 app.use('/api/admin', adminRoutes);
 console.log('Admin Router Mounted Successfully');
+
+// Assessment Routes
+app.use('/api/assessments', assessmentRoutes);
+console.log('Assessment Router Mounted Successfully');
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)

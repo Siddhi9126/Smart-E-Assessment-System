@@ -168,13 +168,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+                  <tr>
+                    <td colspan="5">No data available yet</td>
+                  </tr>
                 </tbody>
               </table>
             }
 
             <!-- Assessment Details -->
             @if (selectedReport === 'assessmentDetails') {
+
               <h3>Assessment Details</h3>
 
               <input type="text" placeholder="Search assessments...">
@@ -185,12 +188,35 @@
                     <th>Sr. No.</th>
                     <th>Assessment Name</th>
                     <th>Subject</th>
+                    <th>Duration</th>
                     <th>Date</th>
                     <th>Month</th>
                   </tr>
                 </thead>
+
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+
+                  @for (assessment of assessments; track assessment._id; let i = $index) {
+                    <tr>
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ assessment.name }}</td>
+                      <td>{{ assessment.subject }}</td>
+                      <td>{{ assessment.duration }} Minutes</td>
+                      <td>
+                        {{ assessment.createdAt ? (assessment.createdAt | date:'dd-MM-yyyy') : '—' }}
+                      </td>
+                      <td>
+                        {{ assessment.createdAt ? (assessment.createdAt | date:'MMMM') : '—' }}
+                      </td>
+                    </tr>
+                  }
+
+                  @if (assessments.length === 0) {
+                    <tr>
+                      <td colspan="6">No assessments found.</td>
+                    </tr>
+                  }
+
                 </tbody>
               </table>
             }
@@ -212,7 +238,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+                  <tr>
+                    <td colspan="5">No data available yet</td>
+                  </tr>
                 </tbody>
               </table>
             }
@@ -234,7 +262,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+                  <tr>
+                    <td colspan="5">No data available yet</td>
+                  </tr>
                 </tbody>
               </table>
             }
@@ -256,7 +286,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+                  <tr>
+                    <td colspan="5">No data available yet</td>
+                  </tr>
                 </tbody>
               </table>
             }
@@ -278,7 +310,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td colspan="5">No data available yet</td></tr>
+                  <tr>
+                    <td colspan="5">No data available yet</td>
+                  </tr>
                 </tbody>
               </table>
             }

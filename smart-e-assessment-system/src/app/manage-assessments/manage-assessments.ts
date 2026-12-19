@@ -1,8 +1,14 @@
 
-import { Component, OnInit, Inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Inject
+} from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-manage-assessments',
@@ -13,7 +19,12 @@ import { PLATFORM_ID } from '@angular/core';
 })
 export class ManageAssessments implements OnInit {
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  private apiUrl = 'https://smart-e-assessment-system.onrender.com/api/assessments';
+
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   assessmentName = '';
   subject = 'Java';
@@ -25,46 +36,146 @@ export class ManageAssessments implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      this.assessments = JSON.parse(
-        localStorage.getItem('assessments') || '[]'
-      );
+      this.loadAssessments();
     }
   }
 
+  // Load Assessments from MongoDB
+  loadAssessments() {
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      alert('Please login as Admin first!');
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    this.http.get<any>(this.apiUrl, { headers }).subscribe({
+
+      next: (response) => {
+        this.assessments = response.assessments || [];
+
+        localStorage.setItem(
+          'assessments',
+          JSON.stringify(this.assessments)
+        );
+      },
+
+      error: (error) => {
+        console.error('Assessment fetch error:', error);
+        alert(
+          error.error?.message ||
+          'Unable to load assessments!'
+        );
+      }
+
+    });
+  }
+
+  // Add Assessment to MongoDB
   addAssessment() {
-    if (!this.assessmentName.trim() || this.duration <= 0) {
+
+    if (!this.assessmentName.trim() || !this.duration || this.duration <= 0) {
       alert('Please fill all fields!');
       return;
     }
 
-    this.assessments.push({
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      alert('Please login as Admin first!');
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    const assessmentData = {
       name: this.assessmentName.trim(),
       subject: this.subject,
       duration: this.duration
+    };
+
+    this.http.post<any>(
+      this.apiUrl,
+      assessmentData,
+      { headers }
+    ).subscribe({
+
+      next: (response) => {
+
+        alert('Assessment Added Successfully!');
+
+        this.assessmentName = '';
+        this.subject = 'Java';
+        this.duration = 30;
+
+        this.loadAssessments();
+      },
+
+      error: (error) => {
+        console.error('Assessment add error:', error);
+        alert(
+          error.error?.message ||
+          'Unable to add assessment!'
+        );
+      }
+
     });
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(
-        'assessments',
-        JSON.stringify(this.assessments)
-      );
-    }
-
-    alert('Assessment Added Successfully!');
-
-    this.assessmentName = '';
-    this.subject = 'Java';
-    this.duration = 30;
   }
 
+  // Delete Assessment from MongoDB
   deleteAssessment(index: number) {
-    this.assessments.splice(index, 1);
 
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(
-        'assessments',
-        JSON.stringify(this.assessments)
-      );
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
     }
+
+    const assessment = this.assessments[index];
+
+    if (!assessment?._id) {
+      alert('Assessment ID not found!');
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      alert('Please login as Admin first!');
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    this.http.delete<any>(
+      `${this.apiUrl}/${assessment._id}`,
+      { headers }
+    ).subscribe({
+
+      next: () => {
+        alert('Assessment Deleted Successfully!');
+        this.loadAssessments();
+      },
+
+      error: (error) => {
+        console.error('Assessment delete error:', error);
+        alert(
+          error.error?.message ||
+          'Unable to delete assessment!'
+        );
+      }
+
+    });
   }
 }

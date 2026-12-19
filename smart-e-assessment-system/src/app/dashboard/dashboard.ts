@@ -23,12 +23,17 @@ export class Dashboard implements OnInit {
   totalUsers = 0;
   totalAssessments = 0;
 
-  // Registered Students Data
   students: any[] = [];
+  assessments: any[] = [];
 
-  // Reports visibility
   showReports = false;
   selectedReport = '';
+
+  private studentApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/admin/students';
+
+  private assessmentApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/assessments';
 
   constructor(
     private router: Router,
@@ -53,18 +58,15 @@ export class Dashboard implements OnInit {
         'Authorization': `Bearer ${token}`
       });
 
+      // Load Registered Students
       this.http.get<any>(
-        'https://smart-e-assessment-system.onrender.com/api/admin/students',
+        this.studentApiUrl,
         { headers }
       ).subscribe({
 
         next: (response) => {
-
           this.students = response.students || [];
-          this.totalUsers = response.totalStudents;
-
-          console.log('Students fetched:', this.students);
-
+          this.totalUsers = response.totalStudents || 0;
           this.cdr.detectChanges();
         },
 
@@ -74,14 +76,31 @@ export class Dashboard implements OnInit {
 
       });
 
-      const assessments = JSON.parse(
-        localStorage.getItem('assessments') || '[]'
-      );
-
-      this.totalAssessments = assessments.length;
-
-      this.cdr.detectChanges();
+      // Load Assessments from MongoDB
+      this.loadAssessments(headers);
     }
+  }
+
+  // Fetch Assessment Details
+  loadAssessments(headers: HttpHeaders) {
+
+    this.http.get<any>(
+      this.assessmentApiUrl,
+      { headers }
+    ).subscribe({
+
+      next: (response) => {
+        this.assessments = response.assessments || [];
+        this.totalAssessments = response.totalAssessments || 0;
+
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Assessment fetch error:', error);
+      }
+
+    });
   }
 
   // Main Reports Button
