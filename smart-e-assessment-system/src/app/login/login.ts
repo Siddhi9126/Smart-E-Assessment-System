@@ -1,7 +1,13 @@
+import {
+  Component,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
 
-import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-login',
@@ -15,32 +21,66 @@ export class Login {
   email = '';
   password = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   loginUser() {
 
-    const users = JSON.parse(
-      localStorage.getItem('users') || '[]'
-    );
-
-    const user = users.find(
-      (u: any) =>
-        u.email === this.email &&
-        u.password === this.password
-    );
-
-    if (user) {
-
-      localStorage.setItem('user', JSON.stringify(user));
-
-      alert('Login Successful!');
-
-      this.router.navigate(['/assessment']);
-
-    } else {
-
-      alert('Invalid Email or Password! Please Register First.');
-
+    if (!this.email || !this.password) {
+      alert('Please enter email and password!');
+      return;
     }
+
+    this.http.post<any>(
+      'https://smart-e-assessment-system.onrender.com/api/auth/login',
+      {
+        email: this.email.trim().toLowerCase(),
+        password: this.password
+      }
+    ).subscribe({
+
+      next: (response) => {
+
+        if (response.user.role !== 'student') {
+          alert('Please use Student Login!');
+          return;
+        }
+
+        if (isPlatformBrowser(this.platformId)) {
+
+          localStorage.setItem('token', response.token);
+
+          localStorage.setItem(
+            'user',
+            JSON.stringify({
+              ...response.user,
+              fullName: response.user.name
+            })
+          );
+
+        }
+
+        alert('Login Successful!');
+
+        this.email = '';
+        this.password = '';
+
+        this.router.navigate(['/assessment']);
+
+      },
+
+      error: (error) => {
+
+        alert(
+          error.error?.message ||
+          'Invalid Email or Password!'
+        );
+
+      }
+
+    });
   }
 }
