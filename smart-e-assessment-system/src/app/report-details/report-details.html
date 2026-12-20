@@ -124,10 +124,65 @@
 
     }
 
+    <!-- Assessment Details Report -->
+    @if (reportName === 'assessment-details') {
+
+      <h2>Assessment Details</h2>
+
+      @if (loading) {
+        <p>Loading assessment details...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+
+        <p>Total Assessments: {{ filteredAssessments.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Assessment Name</th>
+                <th>Subject</th>
+                <th>Duration (Minutes)</th>
+                <th>Created Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (assessment of filteredAssessments; track assessment._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ assessment.name || '—' }}</td>
+                  <td>{{ assessment.subject || '—' }}</td>
+                  <td>{{ assessment.duration || '—' }}</td>
+                  <td>
+                    {{ assessment.createdAt ? (assessment.createdAt | date:'dd-MM-yyyy') : '—' }}
+                  </td>
+                </tr>
+              }
+
+              @if (filteredAssessments.length === 0) {
+                <tr>
+                  <td colspan="5">No assessment records found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
     <!-- Other Reports -->
     @if (
       reportName !== 'registered-users' &&
       reportName !== 'contact-details' &&
+      reportName !== 'assessment-details' &&
       reportTitle !== 'Report Not Found'
     ) {
 

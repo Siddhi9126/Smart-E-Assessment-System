@@ -26,12 +26,18 @@ export class ReportDetails implements OnInit {
   students: any[] = [];
   filteredStudents: any[] = [];
 
+  assessments: any[] = [];
+  filteredAssessments: any[] = [];
+
   loading = false;
   errorMessage = '';
   searchTerm = '';
 
   private studentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/students';
+
+  private assessmentApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/assessments';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -64,6 +70,10 @@ export class ReportDetails implements OnInit {
         this.reportName === 'contact-details'
       ) {
         this.loadRegisteredUsers();
+      }
+
+      if (this.reportName === 'assessment-details') {
+        this.loadAssessments();
       }
 
       this.cdr.detectChanges();
@@ -128,6 +138,55 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  loadAssessments(): void {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      this.errorMessage = 'Please login as Admin first.';
+      this.loading = false;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.http.get<any>(this.assessmentApiUrl, { headers }).subscribe({
+
+      next: (response) => {
+
+        this.assessments = response?.assessments || [];
+
+        this.applySearch();
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Assessment API Error:', error);
+
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load assessment records.';
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
@@ -137,6 +196,22 @@ export class ReportDetails implements OnInit {
   applySearch(): void {
 
     const search = this.searchTerm.toLowerCase().trim();
+
+    if (this.reportName === 'assessment-details') {
+
+      if (!search) {
+        this.filteredAssessments = [...this.assessments];
+        return;
+      }
+
+      this.filteredAssessments = this.assessments.filter(assessment =>
+        (assessment.name || '').toLowerCase().includes(search) ||
+        (assessment.subject || '').toLowerCase().includes(search) ||
+        String(assessment.duration || '').includes(search)
+      );
+
+      return;
+    }
 
     if (!search) {
       this.filteredStudents = [...this.students];
