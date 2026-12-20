@@ -10,6 +10,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const assessmentRoutes = require('./routes/assessmentRoutes');
 const sampleStudentRoutes = require('./routes/sampleStudentRoutes');
 const studentDataRoutes = require('./routes/studentDataRoutes');
+const submissionRoutes = require('./routes/submissionRoutes');
 
 const app = express();
 
@@ -51,6 +52,9 @@ app.use('/api/demo-students', sampleStudentRoutes);
 
 // Student Data Routes
 app.use('/api/student-data', studentDataRoutes);
+
+// Submission Routes
+app.use('/api/submissions', submissionRoutes);
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)

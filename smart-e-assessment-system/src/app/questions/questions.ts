@@ -4,6 +4,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PLATFORM_ID } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-questions',
@@ -16,6 +17,7 @@ export class Questions implements OnInit, OnDestroy {
 
   constructor(
     private router: Router,
+    private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -81,6 +83,9 @@ export class Questions implements OnInit, OnDestroy {
   timer: ReturnType<typeof setInterval> | undefined;
   submitted = false;
 
+  private submissionApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/submissions';
+
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
 
@@ -145,6 +150,26 @@ export class Questions implements OnInit, OnDestroy {
   submitAssessment() {
     if (this.submitted) return;
 
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      alert('Please login again. Student login token not found.');
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    if (!this.assessmentName.trim()) {
+      alert('Assessment name not found. Please select an assessment again.');
+      return;
+    }
+
+    if (this.questions.length === 0) {
+      alert('No questions available for this assessment.');
+      return;
+    }
+
     this.submitted = true;
 
     if (this.timer) {
@@ -156,16 +181,62 @@ export class Questions implements OnInit, OnDestroy {
       (q, i) => q.answer === this.selectedAnswers[i]
     ).length;
 
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem('score', score.toString());
+    const totalQuestions = this.questions.length;
 
-      localStorage.setItem(
-        'totalQuestions',
-        this.questions.length.toString()
-      );
-    }
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
 
-    this.router.navigate(['/result']);
+    const submissionData = {
+      assessmentName: this.assessmentName,
+      subject: this.subject,
+      score: score,
+      totalQuestions: totalQuestions
+    };
+
+    this.http.post<any>(
+      this.submissionApiUrl,
+      submissionData,
+      { headers }
+    ).subscribe({
+
+      next: (response) => {
+
+        localStorage.setItem('score', score.toString());
+
+        localStorage.setItem(
+          'totalQuestions',
+          totalQuestions.toString()
+        );
+
+        alert('Assessment submitted successfully!');
+
+        this.router.navigate(['/result']);
+      },
+
+      error: (error) => {
+
+        console.error('Submission Error:', error);
+
+        this.submitted = false;
+
+        alert(
+          error.error?.message ||
+          'Assessment submission failed. Please try again.'
+        );
+
+        // Restart timer if submission failed
+        if (!this.timer) {
+          this.timer = setInterval(() => {
+            if (this.timeLeft > 0) {
+              this.timeLeft--;
+            } else {
+              this.submitAssessment();
+            }
+          }, 1000);
+        }
+      }
+    });
   }
 
   ngOnDestroy() {
