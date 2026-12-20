@@ -178,11 +178,64 @@
 
     }
 
+    <!-- Student Data Report -->
+    @if (reportName === 'student-data') {
+
+      <h2>Student Data</h2>
+
+      @if (loading) {
+        <p>Loading student data...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+
+        <p>Total Records: {{ filteredStudentData.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Assessment Name</th>
+                <th>Assessment Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (student of filteredStudentData; track student._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ student.name || '—' }}</td>
+                  <td>{{ student.email || '—' }}</td>
+                  <td>{{ student.assessmentName || 'Not Assigned' }}</td>
+                  <td>{{ student.assessmentStatus || 'Not Started' }}</td>
+                </tr>
+              }
+
+              @if (filteredStudentData.length === 0) {
+                <tr>
+                  <td colspan="5">No student records found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
     <!-- Other Reports -->
     @if (
       reportName !== 'registered-users' &&
       reportName !== 'contact-details' &&
       reportName !== 'assessment-details' &&
+      reportName !== 'student-data' &&
       reportTitle !== 'Report Not Found'
     ) {
 

@@ -29,6 +29,9 @@ export class ReportDetails implements OnInit {
   assessments: any[] = [];
   filteredAssessments: any[] = [];
 
+  studentData: any[] = [];
+  filteredStudentData: any[] = [];
+
   loading = false;
   errorMessage = '';
   searchTerm = '';
@@ -38,6 +41,9 @@ export class ReportDetails implements OnInit {
 
   private assessmentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/assessments';
+
+  private studentDataApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/student-data';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -65,6 +71,9 @@ export class ReportDetails implements OnInit {
       this.reportTitle =
         this.reportTitles[this.reportName] || 'Report Not Found';
 
+      this.searchTerm = '';
+      this.errorMessage = '';
+
       if (
         this.reportName === 'registered-users' ||
         this.reportName === 'contact-details'
@@ -74,6 +83,10 @@ export class ReportDetails implements OnInit {
 
       if (this.reportName === 'assessment-details') {
         this.loadAssessments();
+      }
+
+      if (this.reportName === 'student-data') {
+        this.loadStudentData();
       }
 
       this.cdr.detectChanges();
@@ -187,6 +200,55 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  loadStudentData(): void {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      this.errorMessage = 'Please login as Admin first.';
+      this.loading = false;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.http.get<any>(this.studentDataApiUrl, { headers }).subscribe({
+
+      next: (response) => {
+
+        this.studentData = response?.students || [];
+
+        this.applySearch();
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Student Data API Error:', error);
+
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load Student Data records. Check backend deployment and API routes.';
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
@@ -208,6 +270,23 @@ export class ReportDetails implements OnInit {
         (assessment.name || '').toLowerCase().includes(search) ||
         (assessment.subject || '').toLowerCase().includes(search) ||
         String(assessment.duration || '').includes(search)
+      );
+
+      return;
+    }
+
+    if (this.reportName === 'student-data') {
+
+      if (!search) {
+        this.filteredStudentData = [...this.studentData];
+        return;
+      }
+
+      this.filteredStudentData = this.studentData.filter(student =>
+        (student.name || '').toLowerCase().includes(search) ||
+        (student.email || '').toLowerCase().includes(search) ||
+        (student.assessmentName || '').toLowerCase().includes(search) ||
+        (student.assessmentStatus || '').toLowerCase().includes(search)
       );
 
       return;
