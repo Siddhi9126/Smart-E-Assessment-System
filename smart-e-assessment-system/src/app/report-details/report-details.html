@@ -230,12 +230,75 @@
 
     }
 
+    <!-- Score Reports Data -->
+    @if (reportName === 'score-reports') {
+
+      <h2>Score Reports Data</h2>
+
+      @if (loading) {
+        <p>Loading score reports...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+
+        <p>Total Records: {{ filteredScoreReports.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Assessment</th>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Total Questions</th>
+                <th>Percentage</th>
+                <th>Submitted At</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (report of filteredScoreReports; track report._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ report.studentName || '—' }}</td>
+                  <td>{{ report.studentEmail || '—' }}</td>
+                  <td>{{ report.assessmentName || '—' }}</td>
+                  <td>{{ report.subject || '—' }}</td>
+                  <td>{{ report.score ?? '—' }}</td>
+                  <td>{{ report.totalQuestions ?? '—' }}</td>
+                  <td>{{ report.percentage !== undefined ? report.percentage + '%' : '—' }}</td>
+                  <td>
+                    {{ report.submittedAt ? (report.submittedAt | date:'dd-MM-yyyy hh:mm a') : '—' }}
+                  </td>
+                </tr>
+              }
+
+              @if (filteredScoreReports.length === 0) {
+                <tr>
+                  <td colspan="9">No score reports found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
     <!-- Other Reports -->
     @if (
       reportName !== 'registered-users' &&
       reportName !== 'contact-details' &&
       reportName !== 'assessment-details' &&
       reportName !== 'student-data' &&
+      reportName !== 'score-reports' &&
       reportTitle !== 'Report Not Found'
     ) {
 

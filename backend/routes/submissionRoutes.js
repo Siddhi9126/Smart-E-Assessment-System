@@ -6,6 +6,27 @@ const Submission = require('../models/Submission');
 const User = require('../models/User');
 
 const authMiddleware = require('../middleware/authMiddleware');
+const adminMiddleware = require('../middleware/adminMiddleware');
+
+// Get All Student Submissions (Admin Only)
+router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
+    try {
+        const submissions = await Submission.find()
+            .sort({ submittedAt: -1 })
+            .lean();
+
+        res.status(200).json({
+            message: 'Score reports fetched successfully',
+            totalSubmissions: submissions.length,
+            submissions
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
 
 // Save Student Assignment Submission
 router.post('/', authMiddleware, async (req, res) => {

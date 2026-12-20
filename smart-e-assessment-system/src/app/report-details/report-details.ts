@@ -32,6 +32,10 @@ export class ReportDetails implements OnInit {
   studentData: any[] = [];
   filteredStudentData: any[] = [];
 
+  // Score Reports Data
+  scoreReports: any[] = [];
+  filteredScoreReports: any[] = [];
+
   loading = false;
   errorMessage = '';
   searchTerm = '';
@@ -45,6 +49,9 @@ export class ReportDetails implements OnInit {
 
   private studentDataApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/student-data';
+
+  private scoreReportsApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/submissions';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -88,6 +95,10 @@ export class ReportDetails implements OnInit {
 
       if (this.reportName === 'student-data') {
         this.loadStudentData();
+      }
+
+      if (this.reportName === 'score-reports') {
+        this.loadScoreReports();
       }
 
       this.cdr.detectChanges();
@@ -250,6 +261,61 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  // Load Score Reports Data
+  loadScoreReports(): void {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      this.errorMessage = 'Please login as Admin first.';
+      this.loading = false;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.http.get<any>(this.scoreReportsApiUrl, { headers }).subscribe({
+
+      next: (response) => {
+
+        this.scoreReports = response?.submissions || [];
+
+        this.scoreReports.sort((a, b) =>
+          new Date(b.submittedAt || 0).getTime() -
+          new Date(a.submittedAt || 0).getTime()
+        );
+
+        this.applySearch();
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Score Reports API Error:', error);
+
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load Score Reports. Check backend deployment and API routes.';
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
@@ -288,6 +354,25 @@ export class ReportDetails implements OnInit {
         (student.email || '').toLowerCase().includes(search) ||
         (student.assessmentName || '').toLowerCase().includes(search) ||
         (student.assessmentStatus || '').toLowerCase().includes(search)
+      );
+
+      return;
+    }
+
+    if (this.reportName === 'score-reports') {
+
+      if (!search) {
+        this.filteredScoreReports = [...this.scoreReports];
+        return;
+      }
+
+      this.filteredScoreReports = this.scoreReports.filter(report =>
+        (report.studentName || '').toLowerCase().includes(search) ||
+        (report.studentEmail || '').toLowerCase().includes(search) ||
+        (report.assessmentName || '').toLowerCase().includes(search) ||
+        (report.subject || '').toLowerCase().includes(search) ||
+        String(report.score ?? '').includes(search) ||
+        String(report.percentage ?? '').includes(search)
       );
 
       return;
