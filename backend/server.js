@@ -8,36 +8,36 @@ const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const assessmentRoutes = require('./routes/assessmentRoutes');
+const sampleStudentRoutes = require('./routes/sampleStudentRoutes');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Direct Test Route
+// Test Routes
 app.get('/api/auth/test-direct', (req, res) => {
     res.send('Direct Route Working!');
 });
 
-// Simple Test Route
 app.get('/test', (req, res) => {
     res.send('TEST ROUTE WORKING!');
 });
 
 // Authentication Routes
 app.use('/api/auth', authRoutes);
-console.log('Auth Router Mounted Successfully');
 
 // User Routes
 app.use('/api/users', userRoutes);
 
 // Admin Routes
 app.use('/api/admin', adminRoutes);
-console.log('Admin Router Mounted Successfully');
 
 // Assessment Routes
 app.use('/api/assessments', assessmentRoutes);
-console.log('Assessment Router Mounted Successfully');
+
+// Demo Student Routes (Admin Only)
+app.use('/api/demo-students', sampleStudentRoutes);
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)

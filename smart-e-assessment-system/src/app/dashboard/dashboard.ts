@@ -26,9 +26,6 @@ export class Dashboard implements OnInit {
   students: any[] = [];
   assessments: any[] = [];
 
-  showReports = false;
-  selectedReport = '';
-
   private studentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/students';
 
@@ -103,20 +100,9 @@ export class Dashboard implements OnInit {
     });
   }
 
-  // Main Reports Button
+  // Navigate to Separate Reports Page
   toggleReports() {
-    this.showReports = !this.showReports;
-    this.selectedReport = '';
-  }
-
-  // Open Selected Report
-  openReport(reportName: string) {
-    this.selectedReport = reportName;
-  }
-
-  // Back to Reports
-  closeReport() {
-    this.selectedReport = '';
+    this.router.navigate(['/reports-dashboard']);
   }
 
   // Existing Functions

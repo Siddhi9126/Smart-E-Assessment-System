@@ -11,6 +11,8 @@ import { Dashboard } from './dashboard/dashboard';
 import { ManageQuestions } from './manage-questions/manage-questions';
 import { Users } from './users/users';
 import { ManageAssessments } from './manage-assessments/manage-assessments';
+import { ReportsDashboard } from './reports-dashboard/reports-dashboard';
+import { ReportDetails } from './report-details/report-details';
 
 export const routes: Routes = [
   { path: '', component: Register },
@@ -23,5 +25,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: Dashboard },
   { path: 'manage-questions', component: ManageQuestions },
   { path: 'users', component: Users },
-  { path: 'manage-assessments', component: ManageAssessments }
+  { path: 'manage-assessments', component: ManageAssessments },
+  { path: 'reports-dashboard', component: ReportsDashboard },
+  { path: 'reports/:reportName', component: ReportDetails }
 ];

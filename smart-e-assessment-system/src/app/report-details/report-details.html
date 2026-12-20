@@ -1,0 +1,91 @@
+
+<div class="report-page">
+
+  <div class="report-header">
+    <button class="back-button" (click)="goBack()">
+      ← Back to Reports
+    </button>
+
+    <h1>{{ reportTitle }}</h1>
+    <p>Smart E-Assessment System - Report Details</p>
+  </div>
+
+  <div class="report-content">
+
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Search records..."
+        (input)="onSearch($event)"
+      >
+    </div>
+
+    @if (reportName === 'registered-users') {
+
+      <h2>Registered Users</h2>
+
+      @if (loading) {
+        <p>Loading registered users...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+        <p>Total Records: {{ filteredStudents.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile No.</th>
+                <th>Registration Date</th>
+                <th>Record Type</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (student of filteredStudents; track student._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ student.name || '—' }}</td>
+                  <td>{{ student.email || '—' }}</td>
+                  <td>{{ student.mobile || '—' }}</td>
+                  <td>
+                    {{ student.createdAt ? (student.createdAt | date:'dd-MM-yyyy') : '—' }}
+                  </td>
+                  <td>
+                    {{ student.recordType === 'demo' ? 'Demo' : 'Actual Registration' }}
+                  </td>
+                </tr>
+              }
+
+              @if (filteredStudents.length === 0) {
+                <tr>
+                  <td colspan="6">No records found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
+    @if (reportName !== 'registered-users' && reportTitle !== 'Report Not Found') {
+      <h2>{{ reportTitle }}</h2>
+      <div class="table-container">
+        <p>We will connect this report with MongoDB next.</p>
+      </div>
+    }
+
+    @if (reportTitle === 'Report Not Found') {
+      <p>Sorry, this report was not found.</p>
+    }
+
+  </div>
+</div>

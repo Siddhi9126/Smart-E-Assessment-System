@@ -1,0 +1,47 @@
+<div class="reports-container">
+
+  <div class="reports-header">
+    <h1>Reports Dashboard</h1>
+    <p>View and manage all system reports</p>
+  </div>
+
+  <div class="reports-grid">
+
+    <div class="report-card" (click)="openReport('registered-users')">
+      <h3>Registered Users</h3>
+      <p>View all registered user details</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('contact-details')">
+      <h3>Contacted Details of Users</h3>
+      <p>View user contact information</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('assessment-details')">
+      <h3>Assessment Detail</h3>
+      <p>View all assessment information</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('student-data')">
+      <h3>Student Data</h3>
+      <p>View student information</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('score-reports')">
+      <h3>Score Reports Data</h3>
+      <p>View student assessment scores</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('certificate-details')">
+      <h3>Certificate Details</h3>
+      <p>View issued certificates</p>
+    </div>
+
+    <div class="report-card" (click)="openReport('feedback-details')">
+      <h3>Feedback Details</h3>
+      <p>View student feedback</p>
+    </div>
+
+  </div>
+
+</div>
