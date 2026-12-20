@@ -13,7 +13,16 @@ const studentDataRoutes = require('./routes/studentDataRoutes');
 
 const app = express();
 
-app.use(cors());
+// CORS Configuration
+const corsOptions = {
+    origin: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+
 app.use(express.json());
 
 // Test Routes
@@ -37,10 +46,10 @@ app.use('/api/admin', adminRoutes);
 // Assessment Routes
 app.use('/api/assessments', assessmentRoutes);
 
-// Demo Student Routes (Admin Only)
+// Demo Student Routes
 app.use('/api/demo-students', sampleStudentRoutes);
 
-// Student Data Routes (Admin Only)
+// Student Data Routes
 app.use('/api/student-data', studentDataRoutes);
 
 // MongoDB Connection
