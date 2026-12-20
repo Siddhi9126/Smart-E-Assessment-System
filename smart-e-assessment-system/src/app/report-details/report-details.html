@@ -20,6 +20,7 @@
       >
     </div>
 
+    <!-- Registered Users Report -->
     @if (reportName === 'registered-users') {
 
       <h2>Registered Users</h2>
@@ -33,6 +34,7 @@
       }
 
       @if (!loading && !errorMessage) {
+
         <p>Total Records: {{ filteredStudents.length }}</p>
 
         <div class="table-container">
@@ -72,13 +74,72 @@
 
     }
 
-    @if (reportName !== 'registered-users' && reportTitle !== 'Report Not Found') {
+    <!-- Contact Details Report -->
+    @if (reportName === 'contact-details') {
+
+      <h2>Contact Details of Users</h2>
+
+      @if (loading) {
+        <p>Loading contact details...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+
+        <p>Total Records: {{ filteredStudents.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile No.</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (student of filteredStudents; track student._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ student.name || '—' }}</td>
+                  <td>{{ student.email || '—' }}</td>
+                  <td>{{ student.mobile || '—' }}</td>
+                </tr>
+              }
+
+              @if (filteredStudents.length === 0) {
+                <tr>
+                  <td colspan="4">No records found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
+    <!-- Other Reports -->
+    @if (
+      reportName !== 'registered-users' &&
+      reportName !== 'contact-details' &&
+      reportTitle !== 'Report Not Found'
+    ) {
+
       <h2>{{ reportTitle }}</h2>
+
       <div class="table-container">
         <p>We will connect this report with MongoDB next.</p>
       </div>
+
     }
 
+    <!-- Report Not Found -->
     @if (reportTitle === 'Report Not Found') {
       <p>Sorry, this report was not found.</p>
     }
