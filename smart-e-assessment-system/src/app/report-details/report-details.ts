@@ -10,7 +10,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
-import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-report-details',
@@ -33,9 +32,6 @@ export class ReportDetails implements OnInit {
 
   private studentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/students';
-
-  private demoStudentApiUrl =
-    'https://smart-e-assessment-system.onrender.com/api/demo-students';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -93,32 +89,15 @@ export class ReportDetails implements OnInit {
     this.loading = true;
     this.errorMessage = '';
 
-    forkJoin({
-      actual: this.http.get<any>(this.studentApiUrl, { headers }),
-      demo: this.http.get<any>(this.demoStudentApiUrl, { headers })
-    }).subscribe({
+    this.http.get<any>(this.studentApiUrl, { headers }).subscribe({
 
       next: (response) => {
 
-        const actualStudents = Array.isArray(response.actual)
-          ? response.actual
-          : response.actual?.students || [];
+        const actualStudents = Array.isArray(response)
+          ? response
+          : response?.students || [];
 
-        const demoStudents = Array.isArray(response.demo)
-          ? response.demo
-          : response.demo?.students || [];
-
-        const actualRecords = actualStudents.map((student: any) => ({
-          ...student,
-          recordType: 'actual'
-        }));
-
-        const demoRecords = demoStudents.map((student: any) => ({
-          ...student,
-          recordType: 'demo'
-        }));
-
-        this.students = [...actualRecords, ...demoRecords];
+        this.students = [...actualStudents];
 
         this.students.sort((a, b) =>
           new Date(b.createdAt || 0).getTime() -
@@ -164,8 +143,7 @@ export class ReportDetails implements OnInit {
     this.filteredStudents = this.students.filter(student =>
       (student.name || '').toLowerCase().includes(search) ||
       (student.email || '').toLowerCase().includes(search) ||
-      (student.mobile || '').toLowerCase().includes(search) ||
-      (student.recordType || '').toLowerCase().includes(search)
+      (student.mobile || '').toLowerCase().includes(search)
     );
   }
 
