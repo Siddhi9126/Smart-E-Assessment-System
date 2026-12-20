@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 
 const User = require('../models/User');
+const Certificate = require('../models/Certificate');
+
 const authMiddleware = require('../middleware/authMiddleware');
 const adminMiddleware = require('../middleware/adminMiddleware');
 
@@ -32,6 +34,21 @@ router.get('/students', authMiddleware, adminMiddleware, async (req, res) => {
             message: 'Students fetched successfully',
             totalStudents: students.length,
             students
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// Get All Certificate Details
+router.get('/certificates', authMiddleware, adminMiddleware, async (req, res) => {
+    try {
+        const certificates = await Certificate.find().sort({ issueDate: -1 });
+
+        res.status(200).json({
+            message: 'Certificate details fetched successfully',
+            totalCertificates: certificates.length,
+            certificates
         });
     } catch (error) {
         res.status(500).json({ message: error.message });

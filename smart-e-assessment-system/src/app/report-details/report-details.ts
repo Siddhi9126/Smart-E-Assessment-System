@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnInit,
@@ -32,15 +31,17 @@ export class ReportDetails implements OnInit {
   studentData: any[] = [];
   filteredStudentData: any[] = [];
 
-  // Score Reports Data
   scoreReports: any[] = [];
   filteredScoreReports: any[] = [];
+
+  // Certificate Details
+  certificates: any[] = [];
+  filteredCertificates: any[] = [];
 
   loading = false;
   errorMessage = '';
   searchTerm = '';
 
-  // Correct Backend API URLs
   private studentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/students';
 
@@ -52,6 +53,9 @@ export class ReportDetails implements OnInit {
 
   private scoreReportsApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/submissions';
+
+  private certificateApiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/admin/certificates';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -72,6 +76,7 @@ export class ReportDetails implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
     this.route.paramMap.subscribe(params => {
 
       this.reportName = params.get('reportName') || '';
@@ -101,22 +106,23 @@ export class ReportDetails implements OnInit {
         this.loadScoreReports();
       }
 
+      if (this.reportName === 'certificate-details') {
+        this.loadCertificates();
+      }
+
       this.cdr.detectChanges();
     });
   }
 
+  // Load Registered Users
   loadRegisteredUsers(): void {
 
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
 
     const token = localStorage.getItem('token');
 
     if (!token) {
       this.errorMessage = 'Please login as Admin first.';
-      this.loading = false;
-      this.cdr.detectChanges();
       return;
     }
 
@@ -143,7 +149,6 @@ export class ReportDetails implements OnInit {
         );
 
         this.applySearch();
-
         this.loading = false;
         this.cdr.detectChanges();
       },
@@ -155,7 +160,7 @@ export class ReportDetails implements OnInit {
         this.errorMessage =
           error.status === 401 || error.status === 403
             ? 'Admin login expired. Please login again.'
-            : 'Unable to load student records. Check backend deployment and API routes.';
+            : 'Unable to load student records.';
 
         this.loading = false;
         this.cdr.detectChanges();
@@ -163,18 +168,15 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  // Load Assessments
   loadAssessments(): void {
 
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
 
     const token = localStorage.getItem('token');
 
     if (!token) {
       this.errorMessage = 'Please login as Admin first.';
-      this.loading = false;
-      this.cdr.detectChanges();
       return;
     }
 
@@ -183,14 +185,12 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
-    this.errorMessage = '';
 
     this.http.get<any>(this.assessmentApiUrl, { headers }).subscribe({
 
       next: (response) => {
 
         this.assessments = response?.assessments || [];
-
         this.applySearch();
 
         this.loading = false;
@@ -201,10 +201,7 @@ export class ReportDetails implements OnInit {
 
         console.error('Assessment API Error:', error);
 
-        this.errorMessage =
-          error.status === 401 || error.status === 403
-            ? 'Admin login expired. Please login again.'
-            : 'Unable to load assessment records.';
+        this.errorMessage = 'Unable to load assessment records.';
 
         this.loading = false;
         this.cdr.detectChanges();
@@ -212,18 +209,15 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  // Load Student Data
   loadStudentData(): void {
 
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
 
     const token = localStorage.getItem('token');
 
     if (!token) {
       this.errorMessage = 'Please login as Admin first.';
-      this.loading = false;
-      this.cdr.detectChanges();
       return;
     }
 
@@ -232,14 +226,12 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
-    this.errorMessage = '';
 
     this.http.get<any>(this.studentDataApiUrl, { headers }).subscribe({
 
       next: (response) => {
 
         this.studentData = response?.students || [];
-
         this.applySearch();
 
         this.loading = false;
@@ -250,10 +242,7 @@ export class ReportDetails implements OnInit {
 
         console.error('Student Data API Error:', error);
 
-        this.errorMessage =
-          error.status === 401 || error.status === 403
-            ? 'Admin login expired. Please login again.'
-            : 'Unable to load Student Data records. Check backend deployment and API routes.';
+        this.errorMessage = 'Unable to load Student Data records.';
 
         this.loading = false;
         this.cdr.detectChanges();
@@ -261,19 +250,15 @@ export class ReportDetails implements OnInit {
     });
   }
 
-  // Load Score Reports Data
+  // Load Score Reports
   loadScoreReports(): void {
 
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
 
     const token = localStorage.getItem('token');
 
     if (!token) {
       this.errorMessage = 'Please login as Admin first.';
-      this.loading = false;
-      this.cdr.detectChanges();
       return;
     }
 
@@ -282,7 +267,6 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
-    this.errorMessage = '';
 
     this.http.get<any>(this.scoreReportsApiUrl, { headers }).subscribe({
 
@@ -305,10 +289,7 @@ export class ReportDetails implements OnInit {
 
         console.error('Score Reports API Error:', error);
 
-        this.errorMessage =
-          error.status === 401 || error.status === 403
-            ? 'Admin login expired. Please login again.'
-            : 'Unable to load Score Reports. Check backend deployment and API routes.';
+        this.errorMessage = 'Unable to load Score Reports.';
 
         this.loading = false;
         this.cdr.detectChanges();
@@ -316,9 +297,63 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  // Load Certificate Details
+  loadCertificates(): void {
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      this.errorMessage = 'Please login as Admin first.';
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.http.get<any>(this.certificateApiUrl, { headers }).subscribe({
+
+      next: (response) => {
+
+        this.certificates = response?.certificates || [];
+
+        this.certificates.sort((a, b) =>
+          new Date(b.issueDate || 0).getTime() -
+          new Date(a.issueDate || 0).getTime()
+        );
+
+        this.applySearch();
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Certificate API Error:', error);
+
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load Certificate Details.';
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // Search
   onSearch(event: Event): void {
+
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
+
     this.applySearch();
   }
 
@@ -328,66 +363,67 @@ export class ReportDetails implements OnInit {
 
     if (this.reportName === 'assessment-details') {
 
-      if (!search) {
-        this.filteredAssessments = [...this.assessments];
-        return;
-      }
-
-      this.filteredAssessments = this.assessments.filter(assessment =>
-        (assessment.name || '').toLowerCase().includes(search) ||
-        (assessment.subject || '').toLowerCase().includes(search) ||
-        String(assessment.duration || '').includes(search)
-      );
+      this.filteredAssessments = !search
+        ? [...this.assessments]
+        : this.assessments.filter(assessment =>
+            (assessment.name || '').toLowerCase().includes(search) ||
+            (assessment.subject || '').toLowerCase().includes(search) ||
+            String(assessment.duration || '').includes(search)
+          );
 
       return;
     }
 
     if (this.reportName === 'student-data') {
 
-      if (!search) {
-        this.filteredStudentData = [...this.studentData];
-        return;
-      }
-
-      this.filteredStudentData = this.studentData.filter(student =>
-        (student.name || '').toLowerCase().includes(search) ||
-        (student.email || '').toLowerCase().includes(search) ||
-        (student.assessmentName || '').toLowerCase().includes(search) ||
-        (student.assessmentStatus || '').toLowerCase().includes(search)
-      );
+      this.filteredStudentData = !search
+        ? [...this.studentData]
+        : this.studentData.filter(student =>
+            (student.name || '').toLowerCase().includes(search) ||
+            (student.email || '').toLowerCase().includes(search) ||
+            (student.assessmentName || '').toLowerCase().includes(search) ||
+            (student.assessmentStatus || '').toLowerCase().includes(search)
+          );
 
       return;
     }
 
     if (this.reportName === 'score-reports') {
 
-      if (!search) {
-        this.filteredScoreReports = [...this.scoreReports];
-        return;
-      }
-
-      this.filteredScoreReports = this.scoreReports.filter(report =>
-        (report.studentName || '').toLowerCase().includes(search) ||
-        (report.studentEmail || '').toLowerCase().includes(search) ||
-        (report.assessmentName || '').toLowerCase().includes(search) ||
-        (report.subject || '').toLowerCase().includes(search) ||
-        String(report.score ?? '').includes(search) ||
-        String(report.percentage ?? '').includes(search)
-      );
+      this.filteredScoreReports = !search
+        ? [...this.scoreReports]
+        : this.scoreReports.filter(report =>
+            (report.studentName || '').toLowerCase().includes(search) ||
+            (report.studentEmail || '').toLowerCase().includes(search) ||
+            (report.assessmentName || '').toLowerCase().includes(search) ||
+            (report.subject || '').toLowerCase().includes(search) ||
+            String(report.score ?? '').includes(search) ||
+            String(report.percentage ?? '').includes(search)
+          );
 
       return;
     }
 
-    if (!search) {
-      this.filteredStudents = [...this.students];
+    if (this.reportName === 'certificate-details') {
+
+      this.filteredCertificates = !search
+        ? [...this.certificates]
+        : this.certificates.filter(certificate =>
+            (certificate.name || '').toLowerCase().includes(search) ||
+            (certificate.assessmentName || '').toLowerCase().includes(search) ||
+            (certificate.certificateNo || '').toLowerCase().includes(search)
+          );
+
       return;
     }
 
-    this.filteredStudents = this.students.filter(student =>
-      (student.name || '').toLowerCase().includes(search) ||
-      (student.email || '').toLowerCase().includes(search) ||
-      (student.mobile || '').toLowerCase().includes(search)
-    );
+    this.filteredStudents = !search
+      ? [...this.students]
+      : this.students.filter(student =>
+          (student.name || '').toLowerCase().includes(search) ||
+          (student.email || '').toLowerCase().includes(search) ||
+          (student.mobile || '').toLowerCase().includes(search)
+        );
   }
 
   goBack(): void {

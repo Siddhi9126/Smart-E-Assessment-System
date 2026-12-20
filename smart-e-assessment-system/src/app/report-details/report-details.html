@@ -292,6 +292,60 @@
 
     }
 
+    <!-- Certificate Details Report -->
+    @if (reportName === 'certificate-details') {
+
+      <h2>Certificate Details</h2>
+
+      @if (loading) {
+        <p>Loading certificate details...</p>
+      }
+
+      @if (errorMessage) {
+        <p>{{ errorMessage }}</p>
+      }
+
+      @if (!loading && !errorMessage) {
+
+        <p>Total Certificates: {{ filteredCertificates.length }}</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Student Name</th>
+                <th>Assessment Name</th>
+                <th>Certificate Number</th>
+                <th>Issue Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (certificate of filteredCertificates; track certificate._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ certificate.name || '—' }}</td>
+                  <td>{{ certificate.assessmentName || '—' }}</td>
+                  <td>{{ certificate.certificateNo || '—' }}</td>
+                  <td>
+                    {{ certificate.issueDate ? (certificate.issueDate | date:'dd-MM-yyyy') : '—' }}
+                  </td>
+                </tr>
+              }
+
+              @if (filteredCertificates.length === 0) {
+                <tr>
+                  <td colspan="5">No certificate records found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    }
+
     <!-- Other Reports -->
     @if (
       reportName !== 'registered-users' &&
@@ -299,6 +353,7 @@
       reportName !== 'assessment-details' &&
       reportName !== 'student-data' &&
       reportName !== 'score-reports' &&
+      reportName !== 'certificate-details' &&
       reportTitle !== 'Report Not Found'
     ) {
 
