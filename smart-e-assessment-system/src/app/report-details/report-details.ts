@@ -36,15 +36,15 @@ export class ReportDetails implements OnInit {
   errorMessage = '';
   searchTerm = '';
 
-  // Updated Backend API URLs
+  // Correct Backend API URLs
   private studentApiUrl =
-    'https://smart-e-assessment-system-1.onrender.com/api/admin/students';
+    'https://smart-e-assessment-system.onrender.com/api/admin/students';
 
   private assessmentApiUrl =
-    'https://smart-e-assessment-system-1.onrender.com/api/assessments';
+    'https://smart-e-assessment-system.onrender.com/api/assessments';
 
   private studentDataApiUrl =
-    'https://smart-e-assessment-system-1.onrender.com/api/student-data';
+    'https://smart-e-assessment-system.onrender.com/api/student-data';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
