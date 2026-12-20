@@ -59,7 +59,10 @@ export class ReportDetails implements OnInit {
       this.reportTitle =
         this.reportTitles[this.reportName] || 'Report Not Found';
 
-      if (this.reportName === 'registered-users') {
+      if (
+        this.reportName === 'registered-users' ||
+        this.reportName === 'contact-details'
+      ) {
         this.loadRegisteredUsers();
       }
 
