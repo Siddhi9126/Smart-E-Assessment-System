@@ -1,0 +1,71 @@
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eaf4ff, #ffffff, #e4f5ec);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+.login-container h1 {
+  color: #064b91;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.login-container p {
+  color: #555;
+  font-size: 17px;
+  margin-bottom: 40px;
+}
+
+.login-options {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.login-options button {
+  width: 220px;
+  height: 180px;
+  border: none;
+  border-radius: 18px;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transition: 0.3s;
+}
+
+.login-options button span {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.user-btn {
+  background: #dcecff;
+  color: #07549b;
+}
+
+.admin-btn {
+  background: #dcf5e5;
+  color: #168044;
+}
+
+.login-options button:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 600px) {
+  .login-options {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

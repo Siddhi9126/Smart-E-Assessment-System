@@ -4,6 +4,7 @@ const router = express.Router();
 
 const Submission = require('../models/Submission');
 const User = require('../models/User');
+const StudentData = require('../models/StudentData');
 
 const authMiddleware = require('../middleware/authMiddleware');
 const adminMiddleware = require('../middleware/adminMiddleware');
@@ -83,6 +84,7 @@ router.post('/', authMiddleware, async (req, res) => {
             (numericScore / numericTotal) * 100
         );
 
+        // Save Submission
         const submission = new Submission({
             studentId: student._id,
             studentName: student.name,
@@ -97,8 +99,48 @@ router.post('/', authMiddleware, async (req, res) => {
 
         await submission.save();
 
+        // Update Student Data
+        const studentEmail = student.email.toLowerCase().trim();
+        const studentName = student.name.trim();
+        const actualAssessment = subject.trim();
+
+        let studentRecord = await StudentData.findOne({
+            email: studentEmail,
+            assessmentName: actualAssessment
+        });
+
+        if (studentRecord) {
+            studentRecord.name = studentName;
+            studentRecord.assessmentStatus = 'Completed';
+
+            await studentRecord.save();
+
+        } else {
+            const unassignedRecord = await StudentData.findOne({
+                email: studentEmail,
+                assessmentName: 'Not Assigned'
+            });
+
+            if (unassignedRecord) {
+                unassignedRecord.name = studentName;
+                unassignedRecord.assessmentName = actualAssessment;
+                unassignedRecord.assessmentStatus = 'Completed';
+
+                await unassignedRecord.save();
+
+            } else {
+                await StudentData.create({
+                    name: studentName,
+                    email: studentEmail,
+                    assessmentName: actualAssessment,
+                    assessmentStatus: 'Completed',
+                    recordType: 'current'
+                });
+            }
+        }
+
         res.status(201).json({
-            message: 'Assessment submitted successfully',
+            message: 'Assessment submitted successfully and Student Data updated',
             submission
         });
 

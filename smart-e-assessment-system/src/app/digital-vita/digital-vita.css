@@ -1,0 +1,84 @@
+
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eaf4ff, #ffffff, #dcecff);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.welcome-content {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 60, 120, 0.15);
+  max-width: 750px;
+  width: 100%;
+}
+
+.dts-logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.welcome-content h1 {
+  color: #064b91;
+  font-size: 45px;
+  margin: 10px 0 20px;
+  font-weight: bold;
+}
+
+.welcome-content h2 {
+  color: #1765a8;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.welcome-content p {
+  color: #555;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.next-btn {
+  background: #07549b;
+  color: white;
+  border: none;
+  padding: 15px 55px;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.next-btn:hover {
+  background: #00366d;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .welcome-content {
+    padding: 25px 15px;
+  }
+
+  .dts-logo {
+    width: 160px;
+    height: 160px;
+  }
+
+  .welcome-content h1 {
+    font-size: 34px;
+  }
+
+  .welcome-content h2 {
+    font-size: 19px;
+  }
+}

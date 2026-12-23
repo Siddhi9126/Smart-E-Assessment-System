@@ -37,6 +37,13 @@ export class ManageQuestions implements OnInit {
     );
   }
 
+  get selectedAssessmentQuestions() {
+    return this.questions.filter(
+      q => q.assessmentName === this.assessmentName &&
+           q.subject === this.subject
+    );
+  }
+
   changeSubject() {
     this.assessmentName = '';
   }
@@ -55,9 +62,11 @@ export class ManageQuestions implements OnInit {
   }
 
   addQuestion() {
+
     if (!this.assessmentName || !this.question ||
         !this.option1 || !this.option2 ||
         !this.option3 || !this.option4 || !this.answer) {
+
       alert('Please fill all fields!');
       return;
     }
@@ -69,6 +78,13 @@ export class ManageQuestions implements OnInit {
 
     if (!selectedAssessment) {
       alert('Please select a valid assessment!');
+      return;
+    }
+
+    const existingQuestions = this.selectedAssessmentQuestions;
+
+    if (existingQuestions.length >= 10) {
+      alert('This assessment already has 10 questions!');
       return;
     }
 
@@ -103,7 +119,18 @@ export class ManageQuestions implements OnInit {
   }
 
   deleteQuestion(index: number) {
-    this.questions.splice(index, 1);
+
+    const selectedQuestion = this.selectedAssessmentQuestions[index];
+
+    if (!selectedQuestion) {
+      return;
+    }
+
+    const actualIndex = this.questions.indexOf(selectedQuestion);
+
+    if (actualIndex !== -1) {
+      this.questions.splice(actualIndex, 1);
+    }
 
     if (isPlatformBrowser(this.platformId)) {
       localStorage.setItem(

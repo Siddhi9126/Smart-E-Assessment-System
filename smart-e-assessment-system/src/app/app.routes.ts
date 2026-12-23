@@ -13,9 +13,13 @@ import { Users } from './users/users';
 import { ManageAssessments } from './manage-assessments/manage-assessments';
 import { ReportsDashboard } from './reports-dashboard/reports-dashboard';
 import { ReportDetails } from './report-details/report-details';
+import { DigitalVita } from './digital-vita/digital-vita';
+import { ChooseLogin } from './choose-login/choose-login';
 
 export const routes: Routes = [
-  { path: '', component: Register },
+  { path: '', component: DigitalVita },
+  { path: 'choose-login', component: ChooseLogin },
+  { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'assessment', component: Assessment },
   { path: 'instructions', component: Instructions },

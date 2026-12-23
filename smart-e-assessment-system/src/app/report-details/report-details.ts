@@ -1,3 +1,4 @@
+
 import {
   Component,
   OnInit,
@@ -34,9 +35,11 @@ export class ReportDetails implements OnInit {
   scoreReports: any[] = [];
   filteredScoreReports: any[] = [];
 
-  // Certificate Details
   certificates: any[] = [];
   filteredCertificates: any[] = [];
+
+  feedbacks: any[] = [];
+  filteredFeedbacks: any[] = [];
 
   loading = false;
   errorMessage = '';
@@ -48,14 +51,19 @@ export class ReportDetails implements OnInit {
   private assessmentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/assessments';
 
+  // Student Data API - Local Backend
   private studentDataApiUrl =
-    'https://smart-e-assessment-system.onrender.com/api/student-data';
+    'http://localhost:5000/api/student-data';
 
   private scoreReportsApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/submissions';
 
   private certificateApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/certificates';
+
+  // Feedback API
+  private feedbackApiUrl =
+    'http://localhost:5000/api/feedback';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
@@ -108,6 +116,10 @@ export class ReportDetails implements OnInit {
 
       if (this.reportName === 'certificate-details') {
         this.loadCertificates();
+      }
+
+      if (this.reportName === 'feedback-details') {
+        this.loadFeedback();
       }
 
       this.cdr.detectChanges();
@@ -185,6 +197,7 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
+    this.errorMessage = '';
 
     this.http.get<any>(this.assessmentApiUrl, { headers }).subscribe({
 
@@ -226,6 +239,7 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
+    this.errorMessage = '';
 
     this.http.get<any>(this.studentDataApiUrl, { headers }).subscribe({
 
@@ -242,7 +256,10 @@ export class ReportDetails implements OnInit {
 
         console.error('Student Data API Error:', error);
 
-        this.errorMessage = 'Unable to load Student Data records.';
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load Student Data records.';
 
         this.loading = false;
         this.cdr.detectChanges();
@@ -267,6 +284,7 @@ export class ReportDetails implements OnInit {
     });
 
     this.loading = true;
+    this.errorMessage = '';
 
     this.http.get<any>(this.scoreReportsApiUrl, { headers }).subscribe({
 
@@ -348,6 +366,52 @@ export class ReportDetails implements OnInit {
     });
   }
 
+  // Load Feedback Details
+  loadFeedback(): void {
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      this.errorMessage = 'Please login as Admin first.';
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.http.get<any>(this.feedbackApiUrl, { headers }).subscribe({
+
+      next: (response) => {
+
+        this.feedbacks = response?.feedbacks || [];
+
+        this.applySearch();
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Feedback API Error:', error);
+
+        this.errorMessage =
+          error.status === 401 || error.status === 403
+            ? 'Admin login expired. Please login again.'
+            : 'Unable to load Feedback Details.';
+
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   // Search
   onSearch(event: Event): void {
 
@@ -412,6 +476,20 @@ export class ReportDetails implements OnInit {
             (certificate.name || '').toLowerCase().includes(search) ||
             (certificate.assessmentName || '').toLowerCase().includes(search) ||
             (certificate.certificateNo || '').toLowerCase().includes(search)
+          );
+
+      return;
+    }
+
+    if (this.reportName === 'feedback-details') {
+
+      this.filteredFeedbacks = !search
+        ? [...this.feedbacks]
+        : this.feedbacks.filter(feedback =>
+            (feedback.name || '').toLowerCase().includes(search) ||
+            (feedback.assessmentName || '').toLowerCase().includes(search) ||
+            (feedback.comments || '').toLowerCase().includes(search) ||
+            String(feedback.rating ?? '').includes(search)
           );
 
       return;

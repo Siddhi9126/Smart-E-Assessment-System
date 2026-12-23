@@ -29,13 +29,15 @@
 
       <option value="">Select Assessment</option>
 
-      <option
-        *ngFor="let a of filteredAssessments"
-        [value]="a.name">
+      <option *ngFor="let a of filteredAssessments" [value]="a.name">
         {{ a.name }}
       </option>
 
     </select>
+
+    <p *ngIf="assessmentName">
+      **Questions Added: {{ selectedAssessmentQuestions.length }} / 10**
+    </p>
 
     <label>Enter Question</label>
 
@@ -47,20 +49,16 @@
     </textarea>
 
     <label>Option 1</label>
-    <input type="text" name="option1"
-      [(ngModel)]="option1" required>
+    <input type="text" name="option1" [(ngModel)]="option1" required>
 
     <label>Option 2</label>
-    <input type="text" name="option2"
-      [(ngModel)]="option2" required>
+    <input type="text" name="option2" [(ngModel)]="option2" required>
 
     <label>Option 3</label>
-    <input type="text" name="option3"
-      [(ngModel)]="option3" required>
+    <input type="text" name="option3" [(ngModel)]="option3" required>
 
     <label>Option 4</label>
-    <input type="text" name="option4"
-      [(ngModel)]="option4" required>
+    <input type="text" name="option4" [(ngModel)]="option4" required>
 
     <label>Correct Answer</label>
 
@@ -72,18 +70,21 @@
       <option [value]="option4">{{ option4 }}</option>
     </select>
 
-    <button type="submit">Add Question</button>
+    <button type="submit"
+      [disabled]="!assessmentName || selectedAssessmentQuestions.length >= 10">
+      Add Question
+    </button>
 
   </form>
 
   <h2>Question List</h2>
 
-  <div *ngFor="let q of questions; let i = index"
+  <div *ngFor="let q of selectedAssessmentQuestions; let i = index"
        class="question-card">
 
     <h3>Q{{ i + 1 }}. {{ q.question }}</h3>
 
-    <p><b>Assessment:</b> {{ q.assessmentName || 'Old Question' }}</p>
+    <p><b>Assessment:</b> {{ q.assessmentName }}</p>
     <p><b>Subject:</b> {{ q.subject }}</p>
 
     <p *ngFor="let option of q.options">
