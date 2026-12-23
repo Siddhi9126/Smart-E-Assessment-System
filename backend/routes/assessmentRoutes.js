@@ -6,8 +6,8 @@ const Assessment = require('../models/Assessment');
 const authMiddleware = require('../middleware/authMiddleware');
 const adminMiddleware = require('../middleware/adminMiddleware');
 
-// Get All Assessments
-router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
+// Get All Assessments - Admin and Student
+router.get('/', authMiddleware, async (req, res) => {
     try {
         const assessments = await Assessment.find().sort({ createdAt: -1 });
 
@@ -20,7 +20,7 @@ router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
     }
 });
 
-// Add Assessment
+// Add Assessment - Admin Only
 router.post('/', authMiddleware, adminMiddleware, async (req, res) => {
     try {
         const { name, subject, duration } = req.body;
@@ -48,7 +48,7 @@ router.post('/', authMiddleware, adminMiddleware, async (req, res) => {
     }
 });
 
-// Delete Assessment
+// Delete Assessment - Admin Only
 router.delete('/:id', authMiddleware, adminMiddleware, async (req, res) => {
     try {
         const assessment = await Assessment.findByIdAndDelete(req.params.id);
