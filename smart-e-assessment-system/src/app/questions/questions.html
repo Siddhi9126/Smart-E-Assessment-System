@@ -1,4 +1,4 @@
-
+```html
 <div class="quiz-container">
 
   <h1>Smart E-Assessment System</h1>
@@ -9,6 +9,11 @@
     <h3>Time: {{ formattedTime }}</h3>
   </div>
 
+  <!-- Debug Information -->
+  <p>Loading: {{ loading }}</p>
+  <p>Total Questions Loaded: {{ questions.length }}</p>
+
+  <!-- Questions -->
   <div class="question" *ngFor="let q of questions; let i = index">
 
     <h3>Q{{ i + 1 }}. {{ q.question }}</h3>
@@ -27,8 +32,9 @@
 
   <button
     (click)="submitAssessment()"
-    [disabled]="submitted">
+    [disabled]="submitted || loading || questions.length === 0">
     {{ submitted ? 'Assessment Submitted' : 'Submit Assessment' }}
   </button>
 
 </div>
+```
