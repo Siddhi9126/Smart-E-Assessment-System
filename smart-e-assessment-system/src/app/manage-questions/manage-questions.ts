@@ -3,6 +3,7 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-manage-questions',
@@ -13,7 +14,13 @@ import { PLATFORM_ID } from '@angular/core';
 })
 export class ManageQuestions implements OnInit {
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  private apiUrl =
+    'https://smart-e-assessment-system.onrender.com/api/questions';
+
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   assessments: any[] = [];
   assessmentName = '';
@@ -39,13 +46,18 @@ export class ManageQuestions implements OnInit {
 
   get selectedAssessmentQuestions() {
     return this.questions.filter(
-      q => q.assessmentName === this.assessmentName &&
-           q.subject === this.subject
+      q =>
+        q.assessmentName === this.assessmentName &&
+        q.subject === this.subject
     );
   }
 
-  changeSubject() {
-    this.assessmentName = '';
+  private getHeaders() {
+    const token = localStorage.getItem('token');
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
   }
 
   ngOnInit() {
@@ -55,10 +67,33 @@ export class ManageQuestions implements OnInit {
         localStorage.getItem('assessments') || '[]'
       );
 
-      this.questions = JSON.parse(
-        localStorage.getItem('questions') || '[]'
-      );
+      this.loadQuestions();
     }
+  }
+
+  loadQuestions() {
+    this.http.get<any>(
+      this.apiUrl,
+      { headers: this.getHeaders() }
+    ).subscribe({
+
+      next: (response) => {
+        this.questions = response.questions || [];
+        console.log('Questions Loaded:', this.questions.length);
+      },
+
+      error: (error) => {
+        console.error('Questions Loading Error:', error);
+        alert(
+          error.error?.message ||
+          'Unable to load questions!'
+        );
+      }
+    });
+  }
+
+  changeSubject() {
+    this.assessmentName = '';
   }
 
   addQuestion() {
@@ -72,8 +107,9 @@ export class ManageQuestions implements OnInit {
     }
 
     const selectedAssessment = this.assessments.find(
-      a => a.name === this.assessmentName &&
-           a.subject === this.subject
+      a =>
+        a.name === this.assessmentName &&
+        a.subject === this.subject
     );
 
     if (!selectedAssessment) {
@@ -81,14 +117,12 @@ export class ManageQuestions implements OnInit {
       return;
     }
 
-    const existingQuestions = this.selectedAssessmentQuestions;
-
-    if (existingQuestions.length >= 10) {
+    if (this.selectedAssessmentQuestions.length >= 10) {
       alert('This assessment already has 10 questions!');
       return;
     }
 
-    this.questions.push({
+    const newQuestion = {
       assessmentName: this.assessmentName,
       subject: this.subject,
       question: this.question,
@@ -99,44 +133,75 @@ export class ManageQuestions implements OnInit {
         this.option4
       ],
       answer: this.answer
+    };
+
+    this.http.post<any>(
+      this.apiUrl,
+      newQuestion,
+      { headers: this.getHeaders() }
+    ).subscribe({
+
+      next: (response) => {
+
+        this.questions.push(response.question);
+
+        alert('Question Added Successfully!');
+
+        this.question = '';
+        this.option1 = '';
+        this.option2 = '';
+        this.option3 = '';
+        this.option4 = '';
+        this.answer = '';
+      },
+
+      error: (error) => {
+        alert(
+          error.error?.message ||
+          'Unable to add question!'
+        );
+      }
     });
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(
-        'questions',
-        JSON.stringify(this.questions)
-      );
-    }
-
-    alert('Question Added Successfully!');
-
-    this.question = '';
-    this.option1 = '';
-    this.option2 = '';
-    this.option3 = '';
-    this.option4 = '';
-    this.answer = '';
   }
 
   deleteQuestion(index: number) {
 
-    const selectedQuestion = this.selectedAssessmentQuestions[index];
+    const selectedQuestion =
+      this.selectedAssessmentQuestions[index];
 
     if (!selectedQuestion) {
       return;
     }
 
-    const actualIndex = this.questions.indexOf(selectedQuestion);
-
-    if (actualIndex !== -1) {
-      this.questions.splice(actualIndex, 1);
+    if (!selectedQuestion._id) {
+      alert('Question ID not found!');
+      return;
     }
 
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(
-        'questions',
-        JSON.stringify(this.questions)
-      );
+    if (!confirm('Are you sure you want to delete this question?')) {
+      return;
     }
+
+    this.http.delete<any>(
+      `${this.apiUrl}/${selectedQuestion._id}`,
+      { headers: this.getHeaders() }
+    ).subscribe({
+
+      next: () => {
+
+        this.questions = this.questions.filter(
+          q => q._id !== selectedQuestion._id
+        );
+
+        alert('Question Deleted Successfully!');
+      },
+
+      error: (error) => {
+        alert(
+          error.error?.message ||
+          'Unable to delete question!'
+        );
+      }
+    });
   }
 }

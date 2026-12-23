@@ -12,10 +12,10 @@ const sampleStudentRoutes = require('./routes/sampleStudentRoutes');
 const studentDataRoutes = require('./routes/studentDataRoutes');
 const submissionRoutes = require('./routes/submissionRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
+const questionRoutes = require('./routes/questionRoutes');
 
 const app = express();
 
-// CORS Configuration
 const corsOptions = {
     origin: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -24,7 +24,6 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-
 app.use(express.json());
 
 // Test Routes
@@ -36,29 +35,18 @@ app.get('/test', (req, res) => {
     res.send('TEST ROUTE WORKING!');
 });
 
-// Authentication Routes
+// Existing Routes
 app.use('/api/auth', authRoutes);
-
-// User Routes
 app.use('/api/users', userRoutes);
-
-// Admin Routes
 app.use('/api/admin', adminRoutes);
-
-// Assessment Routes
 app.use('/api/assessments', assessmentRoutes);
-
-// Demo Student Routes
 app.use('/api/demo-students', sampleStudentRoutes);
-
-// Student Data Routes
 app.use('/api/student-data', studentDataRoutes);
-
-// Submission Routes
 app.use('/api/submissions', submissionRoutes);
-
-// Feedback Routes
 app.use('/api/feedback', feedbackRoutes);
+
+// Questions Route
+app.use('/api/questions', questionRoutes);
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
