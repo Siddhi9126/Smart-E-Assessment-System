@@ -33,7 +33,8 @@
             "outputMode": "server",
             "security": {
               "allowedHosts": [
-                "smart-e-assessment-system-1.onrender.com"
+                "smart-e-assessment-system-1.onrender.com",
+                "smart-e-assessment-frontend.onrender.com"
               ]
             },
             "ssr": {
