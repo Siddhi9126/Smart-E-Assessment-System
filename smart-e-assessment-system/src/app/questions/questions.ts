@@ -173,7 +173,25 @@ export class Questions implements OnInit, OnDestroy {
       return;
     }
 
-    this.loading = true;
+    const isJava =
+      this.subject.trim().toLowerCase() === 'java';
+
+    // Java default questions immediately display
+    if (isJava) {
+
+      this.questions = [...this.defaultQuestions];
+
+      this.selectedAnswers =
+        new Array(this.questions.length).fill('');
+
+      this.loading = false;
+
+      this.startTimer();
+
+    } else {
+
+      this.loading = true;
+    }
 
     this.http.get<any>(this.questionsApiUrl, {
       headers: this.getHeaders(),
@@ -189,19 +207,26 @@ export class Questions implements OnInit, OnDestroy {
           ? response
           : response?.questions || [];
 
-        if (this.subject === 'Java') {
+        if (isJava) {
+
           this.questions = [
             ...this.defaultQuestions,
             ...databaseQuestions
           ];
+
         } else {
+
           this.questions = databaseQuestions;
         }
 
         if (this.questions.length === 0) {
+
           this.loading = false;
+
           alert('No questions available for this assessment.');
+
           this.router.navigate(['/assessment']);
+
           return;
         }
 
@@ -209,13 +234,22 @@ export class Questions implements OnInit, OnDestroy {
           new Array(this.questions.length).fill('');
 
         this.loading = false;
-        this.startTimer();
+
+        if (!this.timer) {
+          this.startTimer();
+        }
       },
 
       error: (error) => {
 
+        console.error('Questions API Error:', error);
+
         this.loading = false;
-        console.error('Questions Loading Error:', error);
+
+        // Java default questions remain available if API fails
+        if (isJava) {
+          return;
+        }
 
         alert(
           error.error?.message ||
