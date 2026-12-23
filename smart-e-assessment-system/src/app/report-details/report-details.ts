@@ -51,9 +51,9 @@ export class ReportDetails implements OnInit {
   private assessmentApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/assessments';
 
-  // Student Data API - Local Backend
+  // Student Data API - Live Backend
   private studentDataApiUrl =
-    'http://localhost:5000/api/student-data';
+    'https://smart-e-assessment-system.onrender.com/api/student-data';
 
   private scoreReportsApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/submissions';
@@ -61,7 +61,7 @@ export class ReportDetails implements OnInit {
   private certificateApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/certificates';
 
-  // Feedback API
+  // Feedback API - unchanged
   private feedbackApiUrl =
     'http://localhost:5000/api/feedback';
 
