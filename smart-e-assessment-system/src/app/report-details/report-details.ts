@@ -61,9 +61,9 @@ export class ReportDetails implements OnInit {
   private certificateApiUrl =
     'https://smart-e-assessment-system.onrender.com/api/admin/certificates';
 
-  // Feedback API - unchanged
+  // Feedback API - Live Backend
   private feedbackApiUrl =
-    'http://localhost:5000/api/feedback';
+    'https://smart-e-assessment-system.onrender.com/api/feedback';
 
   private reportTitles: { [key: string]: string } = {
     'registered-users': 'Registered Users',
