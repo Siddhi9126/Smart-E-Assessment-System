@@ -4,7 +4,8 @@ import {
   OnDestroy,
   OnInit,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import {
@@ -28,6 +29,7 @@ export class Questions implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private http: HttpClient,
+    private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -186,11 +188,14 @@ export class Questions implements OnInit, OnDestroy {
 
       this.loading = false;
 
+      this.cdr.detectChanges();
+
       this.startTimer();
 
     } else {
 
       this.loading = true;
+      this.cdr.detectChanges();
     }
 
     this.http.get<any>(this.questionsApiUrl, {
@@ -222,6 +227,7 @@ export class Questions implements OnInit, OnDestroy {
         if (this.questions.length === 0) {
 
           this.loading = false;
+          this.cdr.detectChanges();
 
           alert('No questions available for this assessment.');
 
@@ -238,6 +244,8 @@ export class Questions implements OnInit, OnDestroy {
         if (!this.timer) {
           this.startTimer();
         }
+
+        this.cdr.detectChanges();
       },
 
       error: (error) => {
@@ -245,6 +253,8 @@ export class Questions implements OnInit, OnDestroy {
         console.error('Questions API Error:', error);
 
         this.loading = false;
+
+        this.cdr.detectChanges();
 
         // Java default questions remain available if API fails
         if (isJava) {
@@ -275,6 +285,7 @@ export class Questions implements OnInit, OnDestroy {
 
       if (this.timeLeft > 0) {
         this.timeLeft--;
+        this.cdr.detectChanges();
       } else {
         this.submitAssessment();
       }
@@ -359,6 +370,8 @@ export class Questions implements OnInit, OnDestroy {
 
         this.loading = false;
 
+        this.cdr.detectChanges();
+
         alert('Assessment submitted successfully!');
 
         this.router.navigate(['/result']);
@@ -370,6 +383,8 @@ export class Questions implements OnInit, OnDestroy {
 
         this.loading = false;
         this.submitted = false;
+
+        this.cdr.detectChanges();
 
         alert(
           error.error?.message ||
